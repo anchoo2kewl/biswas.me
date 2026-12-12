@@ -18,9 +18,9 @@ describe("RootLayout", () => {
     expect(screen.getByTestId("theme-provider")).toBeInTheDocument();
   });
   it("exports engineering leadership metadata", () => {
-    expect(metadata.title).toBe("Anshuman Biswas | Hands-on Engineering Leadership in AI, Cloud & Security");
+    expect(metadata.title).toBe("Anshuman Biswas | VP of Engineering at Elastio & CEO of AI Agent Lens");
     expect(metadata.description).toContain("VP of Engineering");
-    expect(metadata.description).toContain("multi-team");
+    expect(metadata.description).toContain("cybersecurity");
     expect(metadata.alternates?.canonical).toBe("/");
   });
 });

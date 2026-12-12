@@ -1,14 +1,5 @@
 import { NextResponse } from "next/server";
-
-type BlogPost = {
-  date: string;
-  title: string;
-  categories: string[];
-  read_time: string;
-  link: string;
-  excerpt?: string;
-  cover_image_url?: string;
-};
+import type { BlogPost } from "@/lib/blog-api";
 
 type RawLoadMorePost = {
   Title: string;
@@ -51,33 +42,6 @@ function normalizeRemoteUrl(value: string | undefined, baseURL: string) {
   } catch {
     return value;
   }
-}
-
-function decodeHtmlEntities(value: string) {
-  return value
-    .replace(/&#39;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">");
-}
-
-function extractMeta(html: string, key: string) {
-  const patterns = [
-    new RegExp(`<meta[^>]+property=["']${key}["'][^>]+content=["']([^"']+)["']`, "i"),
-    new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+property=["']${key}["']`, "i"),
-    new RegExp(`<meta[^>]+name=["']${key}["'][^>]+content=["']([^"']+)["']`, "i"),
-    new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+name=["']${key}["']`, "i"),
-  ];
-
-  for (const pattern of patterns) {
-    const match = html.match(pattern);
-    if (match?.[1]) {
-      return decodeHtmlEntities(match[1]);
-    }
-  }
-
-  return "";
 }
 
 function buildExcerpt(content: string | undefined, maxWords = 40) {
@@ -136,33 +100,6 @@ function mapLoadMorePost(post: RawLoadMorePost, baseURL: string): BlogPost {
     },
     baseURL
   );
-}
-
-async function enrichPost(post: BlogPost): Promise<BlogPost> {
-  if (post.excerpt && post.cover_image_url) {
-    return post;
-  }
-
-  try {
-    const response = await fetch(post.link, {
-      headers: { Accept: "text/html" },
-      next: { revalidate: 300 },
-    });
-
-    if (!response.ok) {
-      return post;
-    }
-
-    const html = await response.text();
-    return {
-      ...post,
-      excerpt: post.excerpt || extractMeta(html, "description") || extractMeta(html, "og:description"),
-      cover_image_url:
-        post.cover_image_url || extractMeta(html, "og:image") || extractMeta(html, "twitter:image"),
-    };
-  } catch {
-    return post;
-  }
 }
 
 async function fetchAdditionalPosts(baseURL: string, offset: number, limit: number) {
@@ -228,7 +165,8 @@ export async function GET(request: Request) {
       );
     }
 
-    let posts = ((await response.json()) as BlogPost[]).map((post) => normalizePost(post, baseURL));
+    const payload: BlogPost[] | null = await response.json();
+    let posts = (payload ?? []).map((post) => normalizePost(post, baseURL));
 
     if (requestedLimit && requestedLimit > posts.length) {
       const additionalPosts = await fetchAdditionalPosts(
@@ -249,9 +187,7 @@ export async function GET(request: Request) {
       posts = posts.slice(0, requestedLimit);
     }
 
-    const enrichedPosts = await Promise.all(posts.map(enrichPost));
-
-    return NextResponse.json(enrichedPosts, {
+    return NextResponse.json(posts, {
       headers: {
         "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
       },

@@ -6,8 +6,8 @@ import { ThemeProvider } from "@/components/theme-provider"
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-sans" })
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-display" })
-const title = "Anshuman Biswas | VP of Engineering at Elastio"
-const description = "Anshuman Biswas, VP of Engineering at Elastio in Toronto. Work in ransomware detection, database security, and data protection, plus personal projects and writing."
+const title = "Anshuman Biswas | VP of Engineering at Elastio & CEO of AI Agent Lens"
+const description = "Anshuman Biswas, VP of Engineering at Elastio and CEO of AI Agent Lens. I fine-tune AI models for cybersecurity and build software to protect data and AI agents."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://biswas.me"),
