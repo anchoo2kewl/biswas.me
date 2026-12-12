@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
 
 const { fetchPosts } = vi.hoisted(() => ({ fetchPosts: vi.fn() }));
-vi.mock("@/config", () => ({ default: { RECAPTCHA_SITE_KEY: "test-site-key", API_URL: "/api/messages" } }));
+vi.mock("@/config", () => ({ default: { BLOG_VIEW_ALL_URL: "https://anshumanbiswas.com", RECAPTCHA_SITE_KEY: "test-site-key", API_URL: "/api/messages" } }));
 vi.mock("@/lib/blog-api", () => ({ fetchBlogPosts: fetchPosts }));
 vi.mock("next/link", () => ({ default: (props: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props} /> }));
 vi.mock("next/image", () => ({ default: (props: ImgHTMLAttributes<HTMLImageElement>) => <img {...props} alt={props.alt || ""} /> }));
@@ -30,8 +30,11 @@ async function fillContact() {
 describe("Engineering leadership homepage", () => {
   it("renders the hands-on positioning and resume links", async () => {
     await renderHome();
+    expect(fetchPosts).toHaveBeenCalledWith(3);
+    expect(screen.getByRole("link", { name: /Read the blog/ })).toHaveAttribute("href", "https://anshumanbiswas.com");
+    expect(screen.getByText(/and CEO of/)).toHaveTextContent("AI Agent Lens");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Anshuman Biswas");
-    expect(screen.getByRole("link", { name: "Open HTML resume" })).toHaveAttribute("href", "/resume");
+    expect(screen.getByRole("link", { name: "View résumé" })).toHaveAttribute("href", "/resume");
     expect(screen.getByRole("link", { name: /Download PDF/ })).toHaveAttribute("href", "/AnshumanBiswas.pdf");
   });
   it("restores the builder portrait and interactive career without team-size advertising", async () => {

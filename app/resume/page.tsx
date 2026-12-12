@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 export const metadata: Metadata = {
   title: "Anshuman Biswas | Engineering Leadership Resume",
-  description: "Hands-on VP of Engineering and former CTO/co-founder. AI, cloud, cybersecurity, multi-team leadership, and patent-pending database security.",
+  description: "VP of Engineering at Elastio and CEO of AI Agent Lens. AI, cloud, cybersecurity, multi-team leadership, and patent-pending database security.",
   alternates: { canonical: "/resume" },
 };
 

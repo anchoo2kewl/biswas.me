@@ -30,11 +30,11 @@ export default function BlogPage() {
   }, []);
 
   return (
-    <main className="min-h-screen">
-      <nav className="sticky top-0 z-40 border-b border-slate-200/70 bg-[#f7f5ef]/85 backdrop-blur-xl">
+    <main className="min-h-screen bg-[#f6f8f6]">
+      <nav className="sticky top-0 z-40 border-b border-slate-200/70 bg-[#f6f8f6]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 md:px-6">
           <Link href="/" className="flex items-center gap-3 text-slate-950">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-950 text-sm font-semibold text-white shadow-lg shadow-slate-950/15">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#123731] text-sm font-semibold text-white shadow-lg shadow-slate-950/15">
               AB
             </div>
             <div>
@@ -96,7 +96,7 @@ export default function BlogPage() {
         {loading ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="overflow-hidden rounded-[28px] border border-slate-200 bg-white/85 shadow-[0_18px_50px_-34px_rgba(15,23,42,0.35)]">
+              <div key={i} className="overflow-hidden rounded-2xl border border-slate-200 bg-white/85 shadow-[0_18px_50px_-34px_rgba(15,23,42,0.35)]">
                 <div className="aspect-[16/10] animate-pulse bg-slate-200" />
                 <div className="space-y-3 p-6">
                   <div className="h-4 w-1/3 animate-pulse rounded bg-slate-100" />
@@ -120,7 +120,7 @@ export default function BlogPage() {
         ) : blogPosts.length > 0 ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {blogPosts.map((post, index) => (
-              <article key={index} className="group overflow-hidden rounded-[28px] border border-slate-200 bg-white/85 shadow-[0_18px_50px_-34px_rgba(15,23,42,0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_70px_-38px_rgba(15,23,42,0.45)]">
+              <article key={index} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white/85 shadow-[0_18px_50px_-34px_rgba(15,23,42,0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_70px_-38px_rgba(15,23,42,0.45)]">
                 <Link
                   href={post.link}
                   target="_blank"
@@ -129,6 +129,7 @@ export default function BlogPage() {
                 >
                   {post.cover_image_url ? (
                     <img
+                      loading={index < 3 ? "eager" : "lazy"}
                       src={post.cover_image_url}
                       alt={post.title}
                       className="aspect-[16/10] w-full object-cover"

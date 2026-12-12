@@ -20,7 +20,6 @@ export function CareerJourney() {
       const rect = list.getBoundingClientRect();
       const middle = window.innerHeight * 0.52;
       const progress = Math.max(0, Math.min(1, (middle - rect.top) / Math.max(rect.height, 1)));
-      list.style.setProperty("--journey-progress", String(progress));
       let distance = Infinity;
       let closest = career[0].id;
       for (const row of rows) {
@@ -28,6 +27,7 @@ export function CareerJourney() {
         const nextDistance = Math.abs(r.top + r.height / 2 - middle);
         if (nextDistance < distance) { distance = nextDistance; closest = row.dataset.chapter || closest; }
       }
+      list.style.setProperty("--journey-progress", String(progress));
       setActive(closest);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
