@@ -248,7 +248,7 @@ const timelineData: TimelineItem[] = [
   },
   {
     id: '2012',
-    title: 'CTO & Co-Founder',
+    title: 'CTO',
     company: 'Nearest',
     period: '2012 - 2014',
     description: 'Developed location-based mobile applications and services, working on geolocation algorithms and mobile app development.',

@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export const metadata: Metadata = {
-  title: "Anshuman Biswas | Engineering Leadership Resume",
-  description: "VP of Engineering at Elastio and CEO of AI Agent Lens. AI, cloud, cybersecurity, multi-team leadership, and patent-pending database security.",
+  title: "Anshuman Biswas | Cybersecurity Engineering Leader Resume",
+  description: "Resume of Anshuman Biswas, VP of Engineering at Elastio. Ransomware detection, CVE vulnerability automation, database security, and multi-team leadership.",
   alternates: { canonical: "/resume" },
 };
 
