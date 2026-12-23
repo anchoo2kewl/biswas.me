@@ -32,6 +32,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
+  const [captcha, setCaptcha] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const sendingRef = useRef(false);
   const { API_URL, RECAPTCHA_SITE_KEY } = config;
@@ -87,7 +88,7 @@ export default function Home() {
 
   return (
     <>
-      <Script src="https://www.google.com/recaptcha/api.js" strategy="lazyOnload" />
+      {captcha && <Script src="https://www.google.com/recaptcha/api.js" />}
       <main className="portfolio" id="top">
         <a className="p-skip" href="#main-content">Skip to content</a>
         <nav className="p-nav" aria-label="Main navigation">
@@ -143,7 +144,7 @@ export default function Home() {
 
         <section id="contact" className="p-contact" aria-labelledby="contact-title">
           <div className="p-wrap p-contact-grid"><div><h2 id="contact-title">Get in touch</h2><p>Have a question about my work or one of these projects? Send me a note.</p><a className="p-email" href={`mailto:${profile.email}`}>{profile.email}</a><div className="p-contact-links"><a href={profile.github} target="_blank" rel="noopener noreferrer">github.com/anchoo2kewl</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a></div></div>
-            <form ref={formRef} onSubmit={handleSubmit} className="p-form">
+            <form ref={formRef} onSubmit={handleSubmit} onFocus={() => setCaptcha(true)} onPointerEnter={() => setCaptcha(true)} className="p-form">
               <label htmlFor="name">Name</label><input id="name" name="name" autoComplete="name" required maxLength={200} />
               <label htmlFor="email">Email</label><input id="email" name="email" type="email" autoComplete="email" required maxLength={254} />
               <label htmlFor="message">Message</label><textarea id="message" name="message" required rows={5} maxLength={5000} />
