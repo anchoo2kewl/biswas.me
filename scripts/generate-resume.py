@@ -66,7 +66,7 @@ def make_html():
 <article class="r-sheet" aria-label="Anshuman Biswas resume">
 <header class="r-header"><h1>{e(P['name'])}</h1><p class="r-title">{e(P['title'])}</p><p class="r-focus">{e(P['focus'])}</p><p class="r-contact">{e(P['location'])} | <a href="mailto:{e(P['email'])}">{e(P['email'])}</a> | {e(P['phone'])}</p><p class="r-contact"><a href="{e(P['website'])}">biswas.me</a> | <a href="{e(P['linkedin'])}">LinkedIn</a> | <a href="{e(P['github'])}">github.com/anchoo2kewl</a></p></header>
 <aside class="r-aside"><section><h2>About</h2><p>{e(P['about'])}</p><p>{e(P['ai'])}</p></section><section><h2>Skills</h2>{skills}</section><section><h2>Education</h2>{education}</section></aside>
-<div class="r-body"><section class="r-aisec"><h2>AI security</h2><p>{e(P['aiSecurity'])}</p></section><section aria-label="Experience"><h2>Experience</h2>{jobs}<p class="r-note r-earlier">{link_note(P['earlier'])}</p></section></div>
+<div class="r-body"><section class="r-aisec"><h2>Security and AI</h2><p>{e(P['aiSecurity'])}</p></section><section aria-label="Experience"><h2>Experience</h2>{jobs}<p class="r-note r-earlier">{link_note(P['earlier'])}</p></section></div>
 </article></main>'''
     document = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anshuman Biswas | Cybersecurity Engineering Leader Resume</title><meta name="description" content="Cybersecurity engineering executive. Ransomware detection, CVE vulnerability automation, patent-pending database security and multi-team leadership."><link rel="canonical" href="https://biswas.me/resume"><style>{CSS}</style></head><body style="margin:0">{content}</body></html>'''
     (OUT / 'resume.html').write_text(document)
@@ -120,7 +120,7 @@ def make_pdf():
     y=para(e(P['focus'].upper()),x,y,w,9,12,TEAL,True)-8
     y=para(e(f'{P["location"]} | {P["email"]} | {P["phone"]}'),x,y,w,8,11,MUTED)-2
     y=para(f'<a href="{P["website"]}" color="#087c82">biswas.me</a> | <a href="{P["linkedin"]}" color="#087c82">LinkedIn</a> | <a href="{P["github"]}" color="#087c82">github.com/anchoo2kewl</a>',x,y,w,8,11,MUTED)-14
-    y=heading('AI security',x,y,w)
+    y=heading('Security and AI',x,y,w)
     y=para(e(P['aiSecurity']),x,y,w,9.6,13,NAVY)-14
     y=heading('Experience',x,y,w)
     for j in P['experience']:

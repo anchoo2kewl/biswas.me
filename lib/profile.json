@@ -8,7 +8,7 @@
   "website": "https://biswas.me",
   "github": "https://github.com/anchoo2kewl",
   "linkedin": "https://www.linkedin.com/in/anshuman-biswas-phd-613b0145/",
-  "about": "Cybersecurity engineering executive who has managed teams since 2018: a ~15-engineer team I built from scratch, ~70 engineers across global teams, and ~40 today. I lead through engineering managers, grow new leaders, and stay hands-on in architecture and code. Former CTO and co-founder, building enterprise software since 2007.",
+  "about": "I build security software and the teams behind it. I have managed teams since 2018: a ~15-engineer team I built from scratch, ~70 engineers across global teams, and ~40 today. I still write code. Former CTO and co-founder, building software since 2007.",
   "ai": "At IBM, I worked on Granite model development and training.",
   "skills": [
     {
@@ -125,7 +125,7 @@
     }
   ],
   "earlier": "Earlier: Cloud research, Carleton; Tata Consultancy Services; engineering roles (2007-2016).",
-  "aiSecurity": "AI security is the work I love. I fine-tune AI models for cybersecurity, and I care about safe AI agents: clear permissions, tool-call controls, and auditable decisions.",
+  "aiSecurity": "Security has been part of my work since my first engineering job in 2007. Today that includes AI: I fine-tune models for cybersecurity and build permissions, tool-call controls, and audit records for AI agents.",
   "noteLinks": {
     "IBM Developer article": "https://developer.ibm.com/articles/understanding-turbonomic-probes/",
     "Carleton": "https://carleton.ca",

@@ -26,7 +26,7 @@ describe("Shared one-page resume", () => {
     expect(container.querySelector(".r-sheet")).toBeInTheDocument();
     expect(container.querySelector(".r-aside")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(profile.name);
-    for (const title of ["About", "Skills", "Education", "Experience", "AI security"]) {
+    for (const title of ["About", "Skills", "Education", "Experience", "Security and AI"]) {
       expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
     }
     expect(screen.getByText("PhD, Electrical & Computer Engineering")).toBeInTheDocument();

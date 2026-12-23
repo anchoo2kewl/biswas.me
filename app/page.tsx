@@ -102,7 +102,7 @@ export default function Home() {
           <div className="p-hero-grid">
             <div>
               <h1>Anshuman <span>Biswas</span></h1>
-              <p className="p-lead">I’m VP of Engineering at <a href="https://elastio.com">Elastio</a> and CEO of <a href="https://aiagentlens.com">AI Agent Lens</a>, based in Toronto.</p>
+              <p className="p-lead">I’m VP of Engineering at <a href="https://elastio.com">Elastio</a> and co-founder and CEO of <a href="https://aiagentlens.com">AI Agent Lens</a>, based in Toronto.</p>
               <p className="p-hero-note">I lead teams that build ransomware detection and data protection software. I also fine-tune AI models for cybersecurity and work on security for AI agents.</p>
               <div className="p-actions">
                 <Link className="p-button p-primary" href="/resume">View résumé</Link>
@@ -116,7 +116,7 @@ export default function Home() {
 
         <section id="description" className="p-section p-wrap p-about" aria-labelledby="about-title">
           <div className="p-section-heading"><h2 id="about-title">About me</h2></div>
-          <div><p className="p-lead">I’ve been building software professionally since 2007. I co-founded a location-search startup, worked on cloud orchestration at IBM Turbonomic, and built an engineering team from scratch at Veeva.</p><p>My PhD at Carleton focused on <a href="https://carleton.scholaris.ca/items/be9fc98a-4d7a-431b-9095-7eccccf8eea3" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>machine learning for cloud middleware performance</a>. At IBM, I also worked on Granite model development and training.</p><p>Outside work, I build products I want to use. TaskAI is used by over 100 developers, including developers at Elastio. FlagTGL has paying customers. I also build tools for coding agents and software that turns any topic into an audio course.</p><p>I compose music and build LEGO with my sons.</p></div>
+          <div><p className="p-lead">I build security software and the teams behind it.</p><p>At Elastio, I lead about 40 engineers. We detect ransomware, protect databases, and find attackers already inside.</p><p>I have worked on security since 2007 and managed teams since 2018: about 15 engineers at Veeva, built from scratch, and about 70 at IBM Turbonomic. I still write code. My PhD is in <a href="https://carleton.scholaris.ca/items/be9fc98a-4d7a-431b-9095-7eccccf8eea3" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>machine learning for cloud performance</a>.</p><p>I co-founded AI Agent Lens to control what AI agents can do. I also build tools I need myself: TaskAI, FlagTGL, and llm-brain.</p><p>At home, I teach my boys, build LEGO with them, and compose music.</p></div>
         </section>
 
         <section id="work" className="p-section p-wrap" aria-labelledby="work-title">

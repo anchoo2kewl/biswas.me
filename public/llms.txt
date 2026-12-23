@@ -1,10 +1,10 @@
 # Anshuman Biswas
 
-> Anshuman Biswas is VP of Engineering at Elastio and CEO of AI Agent Lens. The work covers ransomware detection, database security, vulnerability automation and AI agent security.
+> Anshuman Biswas is VP of Engineering at Elastio and co-founder and CEO of AI Agent Lens. The work covers ransomware detection, database security, vulnerability automation and AI agent security.
 
 ## Key facts
 
-- Current roles: VP of Engineering at Elastio (since January 2025); CEO of AI Agent Lens
+- Current roles: VP of Engineering at Elastio (since January 2025), about 40 engineers; co-founder and CEO of AI Agent Lens
 - Earlier roles: Veeva Systems, IBM Turbonomic, Trend Micro; CTO and co-founder of Nearest.com
 - Education: PhD in Electrical and Computer Engineering, Carleton University (2019)
 - Location: Toronto, Canada

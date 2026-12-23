@@ -37,11 +37,11 @@ describe("Engineering leadership homepage", () => {
     expect(screen.getByRole("link", { name: "View résumé" })).toHaveAttribute("href", "/resume");
     expect(screen.getByRole("link", { name: /Download PDF/ })).toHaveAttribute("href", "/AnshumanBiswas.pdf");
   });
-  it("restores the builder portrait and interactive career without team-size advertising", async () => {
+  it("restores the builder portrait and interactive career with the current team sizes", async () => {
     const { container } = await renderHome();
     expect(screen.getByRole("img", { name: "Anshuman Biswas on an autumn woodland path" })).toBeInTheDocument();
     expect(container.querySelector(".p-leadership")).not.toBeInTheDocument();
-    expect(container.textContent).not.toMatch(/~(?:40|15|70)/);
+    for (const size of ["about 40 engineers", "about 15 engineers"]) expect(container.textContent).toContain(size);
     expect(screen.getByText("Patent-pending database security")).toBeInTheDocument();
     expect(screen.getByText(/Built the engineering team from scratch/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Explore Veeva Systems" })).toBeInTheDocument();
