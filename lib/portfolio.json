@@ -35,6 +35,8 @@
     {"name":"go-api","url":"https://github.com/anchoo2kewl/go-api","category":"Library","description":"Personal API tokens, read/write scopes, hash-only token storage, and OpenAPI discovery across products.","stack":["Go","Auth","OpenAPI"]},
     {"name":"me","url":"https://github.com/anchoo2kewl/me","category":"Developer tooling","description":"A project-runner framework with a common interface for local, Docker, and remote environments.","stack":["Shell","CLI","Operations"]},
     {"name":"BuildMe","url":"https://build.biswas.me","repo":"https://github.com/anchoo2kewl/buildme","category":"Developer tooling","description":"A self-hosted view of build status and notifications across CI/CD providers.","stack":["Go","Qwik","SQLite"]},
+    {"name":"Booth","url":"https://github.com/anchoo2kewl/booth","category":"macOS app","description":"A Mac app for recording video voice-overs, with a teleprompter, voice processing, music, motion graphics, and an MCP server.","stack":["Swift","Audio","MCP"]},
+    {"name":"Awake","url":"https://github.com/anchoo2kewl/awake","category":"macOS app","description":"A tiny menu bar app that keeps a Mac awake, on a timer or until you turn it off.","stack":["Swift","macOS","Menu bar"]},
     {"name":"OpenClaw Manager","url":"https://claw.biswas.me","category":"Agent tooling","description":"A self-hosted coding-agent control plane with a scoped container workspace and reproducible provisioning.","stack":["Go","Ansible","Docker"]}
   ]
 }
