@@ -39,6 +39,23 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      - name: Build the image
+        run: |
+          echo "⚙️  Creating Production config file..."
+          mkdir -p config
+          printf '%s\n' \
+            '// Production Environment Configuration' \
+            'const config = {' \
+            '  RECAPTCHA_SITE_KEY: "6LcfEZsdAAAAAH6DVoJexNRQRW0J_AL9uxSthwCt",' \
+            '  API_URL: "/api/messages",' \
+            '  BLOG_API_URL: "/api/posts",' \
+            '  BLOG_VIEW_ALL_URL: "https://anshumanbiswas.com",' \
+            '  BLOG_API_TOKEN: undefined,' \
+            '};' \
+            'export default config;' \
+            > config/env.config.ts
+          docker build -t biswas-me-production:${{ github.sha }} -t biswas-me-production:latest .
+
       - name: Deploy to Production server
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
@@ -56,6 +73,9 @@ jobs:
 
           echo "🚀 Deploying to Production server..."
           echo "Commit: $COMMIT_SHA"
+
+          echo "📦 Sending the image..."
+          docker save biswas-me-production:$COMMIT_SHA biswas-me-production:latest | gzip -1 | ssh -i ~/.ssh/deploy_key ubuntu@31.97.102.48 "gunzip | docker load"
 
           # Deploy directly via SSH
           ssh -i ~/.ssh/deploy_key ubuntu@31.97.102.48 bash -s <<EOF
@@ -75,27 +95,6 @@ jobs:
               git clone https://github.com/anchoo2kewl/biswas.me.git .
               git checkout $COMMIT_SHA
             fi
-
-            echo "⚙️  Creating Production config file..."
-            mkdir -p config
-            printf '%s\n' \
-              '// Production Environment Configuration' \
-              'const config = {' \
-              '  RECAPTCHA_SITE_KEY: "6LcfEZsdAAAAAH6DVoJexNRQRW0J_AL9uxSthwCt",' \
-              '  API_URL: "/api/messages",' \
-              '  BLOG_API_URL: "/api/posts",' \
-              '  BLOG_VIEW_ALL_URL: "https://anshumanbiswas.com",' \
-              '  BLOG_API_TOKEN: undefined,' \
-              '};' \
-              'export default config;' \
-              > config/env.config.ts
-
-            echo "🧹 Cleaning up Docker build cache and unused images to free disk space..."
-            docker builder prune -af || true
-            docker image prune -af || true
-
-            echo "🔨 Building Docker image..."
-            docker build -t biswas-me-production:$COMMIT_SHA -t biswas-me-production:latest .
 
             echo "🛑 Stopping existing container..."
             docker rm -f biswas-me 2>/dev/null || true
@@ -119,6 +118,8 @@ jobs:
               biswas-me-production:latest
 
             echo "✅ Container deployment complete!"
+            # Keep the newest three images for a rollback.
+            docker images biswas-me-production --format '{{.ID}}' | awk '!seen[\$0]++' | tail -n +4 | xargs -r docker rmi -f || true
             docker ps --filter "name=biswas-me" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 
             # Setup nginx + SSL
