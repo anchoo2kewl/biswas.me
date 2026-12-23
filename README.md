@@ -58,13 +58,12 @@ Personal portfolio website of Anshuman Biswas, VP of Engineering at Elastio. Bui
 
 4. **Generate PDF resume**
    ```bash
-   make pdf
+   make resume
    ```
    
-   This generates a PDF from the HTML resume and updates `public/AnshumanBiswas.pdf`
+   This writes `public/resume.html` and `public/AnshumanBiswas.pdf`
    
-   **Single Source of Truth**: Resume content is managed in `data/resume.json`. 
-   Run `make resume` to regenerate both the React component and static HTML from this data source.
+   **Single Source of Truth**: Resume content is in `lib/profile.json`. See `scripts/README-resume.md`.
 
 ## Development Commands
 
@@ -89,8 +88,8 @@ make clean
 # Run tests
 make test
 
-# Generate PDF resume from HTML
-make pdf
+# Generate the HTML and PDF resume
+make resume
 
 # Show all available commands
 make help

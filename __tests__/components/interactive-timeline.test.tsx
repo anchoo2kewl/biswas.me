@@ -21,7 +21,7 @@ describe("InteractiveTimeline", () => {
     expect(screen.getByText("VP of Engineering")).toBeInTheDocument();
     expect(screen.getAllByText(/Sr. Software Engineering Manager/).length).toBe(2);
     expect(screen.getByText("Software Engineer")).toBeInTheDocument();
-    expect(screen.getByText("CTO & Co-Founder")).toBeInTheDocument();
+    expect(screen.getByText("CTO")).toBeInTheDocument();
     expect(screen.getByText("Ph.D. in Computer Engineering")).toBeInTheDocument();
     expect(screen.getByText("Early Career Foundations")).toBeInTheDocument();
   });

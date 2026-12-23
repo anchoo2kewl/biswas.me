@@ -26,18 +26,28 @@ describe("Shared one-page resume", () => {
     expect(container.querySelector(".r-sheet")).toBeInTheDocument();
     expect(container.querySelector(".r-aside")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(profile.name);
-    for (const title of ["About", "Skills", "Education", "Experience", "Selected hands-on work"]) {
+    for (const title of ["About", "Skills", "Education", "Experience", "Security and AI"]) {
       expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
     }
     expect(screen.getByText("PhD, Electrical & Computer Engineering")).toBeInTheDocument();
   });
-  it("includes leadership scale, the patent contribution, and paying customers", () => {
+  it("includes leadership scale and the patent contribution, without personal projects", () => {
     renderResume();
-    for (const phrase of ["~40 engineers", "~15-engineer organization", "~70 engineers", "patent-pending database-security technology", "multiple paying customers"]) {
+    for (const phrase of ["~40 engineers", "~15-engineer organization", "~70 engineers", "patent-pending database-security technology"]) {
       expect(screen.getByText(phrase)).toBeInTheDocument();
     }
-    expect(screen.getByText(/Progression: Senior Software Engineer/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "LifeAI" })).toHaveAttribute("href", "https://lifeai.cc");
+    expect(screen.getByText(/Senior Software Engineer \(2017\); Engineering Manager/)).toBeInTheDocument();
+    expect(screen.queryByText(/FlagTGL|LifeAI|TaskAI/)).not.toBeInTheDocument();
+  });
+  it("links every company except Nearest.com, and the named products", () => {
+    renderResume();
+    for (const { company, url } of profile.experience) {
+      if (company === "Nearest.com") expect(screen.queryByRole("link", { name: company })).not.toBeInTheDocument();
+      else expect(screen.getByRole("link", { name: company })).toHaveAttribute("href", url);
+    }
+    for (const [name, url] of Object.entries(profile.noteLinks)) {
+      expect(screen.getByRole("link", { name })).toHaveAttribute("href", url);
+    }
   });
   it("keeps downloadable artifacts and print styles available", () => {
     renderResume();

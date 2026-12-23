@@ -46,8 +46,8 @@ describe("Interactive career chapters", () => {
     expect(within(screen.getByRole("dialog")).getByRole("heading", { name: "Veeva Systems" })).toBeInTheDocument();
   });
   it("keeps recruiting and team-building evidence in both resume roles", () => {
-    expect(profile.skills[0].text).toContain("hiring");
-    expect(profile.experience[1].bullets.join(" ")).toMatch(/from scratch, hiring/);
-    expect(profile.experience[0].bullets.join(" ")).toContain("hire and develop teams");
+    expect(profile.skills.map(({ text }) => text).join(" ")).toContain("hiring");
+    expect(profile.experience.find(({ company }) => company === "Veeva Systems")?.bullets.join(" ")).toContain("from scratch");
+    expect(profile.experience[0].bullets.join(" ")).toContain("hire and develop engineers and managers");
   });
 });

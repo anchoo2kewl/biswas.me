@@ -1,11 +1,18 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Fraunces, Manrope } from "next/font/google"
+import localFont from "next/font/local"
 import "../styles/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import profile from "@/lib/profile.json"
 
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-sans" })
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-display" })
+const instrumentSans = localFont({
+  src: [
+    { path: "./fonts/InstrumentSans-Regular.woff2", weight: "400" },
+    { path: "./fonts/InstrumentSans-Bold.woff2", weight: "700" },
+  ],
+  variable: "--font-sans",
+})
+const plexSerif = localFont({ src: "./fonts/IBMPlexSerif-Regular.woff2", weight: "400", variable: "--font-serif" })
 const title = "Anshuman Biswas | VP of Engineering at Elastio & CEO of AI Agent Lens"
 const description = "Anshuman Biswas, VP of Engineering at Elastio and CEO of AI Agent Lens. I fine-tune AI models for cybersecurity and build software to protect data and AI agents."
 
@@ -29,12 +36,21 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${manrope.variable} ${fraunces.variable} font-sans`}>
+      <body className={`${instrumentSans.variable} ${plexSerif.variable} font-sans`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org", "@type": "Person",
           "@id": "https://biswas.me/#person", name: "Anshuman Biswas", url: "https://biswas.me",
           image: ["https://biswas.me/anshuman-biswas-autumn-portrait.jpg", "https://biswas.me/me_new.jpg", "https://biswas.me/profile-cutout.png"],
-          sameAs: ["https://anshumanbiswas.com/users/anchoo2kewl", "https://github.com/anchoo2kewl"],
+          description,
+          jobTitle: "VP of Engineering",
+          worksFor: { "@type": "Organization", name: "Elastio", url: "https://elastio.com" },
+          affiliation: [
+            { "@type": "Organization", name: "AI Agent Lens", url: "https://aiagentlens.com" },
+            { "@type": "Organization", name: "Biswise", "@id": "https://biswise.ca/#company", url: "https://biswise.ca" },
+          ],
+          alumniOf: [...new Set(profile.education.map(({ school }) => school))].map((name) => ({ "@type": "CollegeOrUniversity", name })),
+          knowsAbout: ["Cybersecurity", "Ransomware detection", "Database security", "CVE vulnerability remediation", "AI agent security", "Cloud security"],
+          sameAs: ["https://anshumanbiswas.com/users/anchoo2kewl", profile.github, profile.linkedin],
         }) }} />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           {children}
