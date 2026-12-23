@@ -52,6 +52,8 @@ describe("Engineering leadership homepage", () => {
     for (const name of ["FlagTGL", "AI Agent Lens", "TaskAI", "Nods", "Biswise", "Pingrly", "TickrAPI", "Folioworth", "LifeAI", "75 Hard", "Pool", "Learn", "Trading Pod", "Questrade Reserve", "go-ai", "go-wiki", "go-draw", "BuildMe"]) {
       expect(screen.getByRole("heading", { level: 3, name: new RegExp(`^${name}`) })).toBeInTheDocument();
     }
+    expect(screen.getByRole("link", { name: "Visit Nods" })).toHaveAttribute("href", "https://nods.fyi");
+    expect(screen.getByRole("link", { name: "Visit Biswise" })).toHaveAttribute("href", "https://biswise.ca");
     expect(screen.getByRole("link", { name: "Visit LifeAI" })).toHaveAttribute("href", "https://lifeai.cc");
     expect(screen.getAllByText(/paying customers/).length).toBeGreaterThan(0);
   });
