@@ -69,7 +69,7 @@
       "responsibilities": [
         "Managed globally distributed teams building core orchestration and performance monitoring systems for cloud-scale infrastructure",
         "Deployed Granite LLM models for security threat identification and automated code analysis in enterprise environments",
-        "Drove DevOps automation reducing onboarding time 60%; architected high-throughput enterprise integrations"
+        "Worked on action automation: probes that collect data from cloud, Kubernetes, and monitoring platforms, then run scaling and placement actions through their APIs."
       ],
       "note": "Sr. Software Engineer → Engineering Mgr ('18) → Sr. Engineering Mgr ('21)"
     },

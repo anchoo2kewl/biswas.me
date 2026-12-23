@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import localFont from "next/font/local"
 import "../styles/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import profile from "@/lib/profile.json"
 
 const instrumentSans = localFont({
   src: [
@@ -40,7 +41,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           "@context": "https://schema.org", "@type": "Person",
           "@id": "https://biswas.me/#person", name: "Anshuman Biswas", url: "https://biswas.me",
           image: ["https://biswas.me/anshuman-biswas-autumn-portrait.jpg", "https://biswas.me/me_new.jpg", "https://biswas.me/profile-cutout.png"],
-          sameAs: ["https://anshumanbiswas.com/users/anchoo2kewl", "https://github.com/anchoo2kewl"],
+          description,
+          jobTitle: "VP of Engineering",
+          worksFor: { "@type": "Organization", name: "Elastio", url: "https://elastio.com" },
+          affiliation: [
+            { "@type": "Organization", name: "AI Agent Lens", url: "https://aiagentlens.com" },
+            { "@type": "Organization", name: "Biswise", "@id": "https://biswise.ca/#company", url: "https://biswise.ca" },
+          ],
+          alumniOf: [...new Set(profile.education.map(({ school }) => school))].map((name) => ({ "@type": "CollegeOrUniversity", name })),
+          knowsAbout: ["Cybersecurity", "Ransomware detection", "Database security", "CVE vulnerability remediation", "AI agent security", "Cloud security"],
+          sameAs: ["https://anshumanbiswas.com/users/anchoo2kewl", profile.github, profile.linkedin],
         }) }} />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           {children}

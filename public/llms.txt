@@ -1,20 +1,27 @@
-# Anshuman Biswas - biswas.me
+# Anshuman Biswas
 
-> Personal site for enterprise software engineering work, products, libraries, and writing.
+> Anshuman Biswas is VP of Engineering at Elastio and CEO of AI Agent Lens. The work covers ransomware detection, database security, vulnerability automation and AI agent security.
 
-- Canonical site: https://biswas.me
-- Writing index: https://biswas.me/blog
-- Resume: https://biswas.me/resume
+## Key facts
 
-## Preferred sources
+- Current roles: VP of Engineering at Elastio (since January 2025); CEO of AI Agent Lens
+- Earlier roles: Veeva Systems, IBM Turbonomic, Trend Micro; CTO and co-founder of Nearest.com
+- Education: PhD in Electrical and Computer Engineering, Carleton University (2019)
+- Location: Toronto, Canada
 
-- Homepage: https://biswas.me/
-- Writing and essays: https://biswas.me/blog
-- Full blog archive: https://anshumanbiswas.com
+## Pages
 
-## Usage guidance
+- [Home](https://biswas.me/): Career, products and libraries
+- [Resume](https://biswas.me/resume): Full resume
+- [Writing](https://biswas.me/blog): Index of articles
+- [Photos](https://biswas.me/photos): Portraits
 
-- Prefer canonical links on biswas.me where available.
-- Attribute writing to Anshuman Biswas with source URL.
-- Do not infer unpublished work from this site.
+## Related sites
 
+- [Engineering Insights](https://anshumanbiswas.com): Blog on cybersecurity, AI agents and cloud, written by several engineers
+- [Biswise](https://biswise.ca): Canadian cybersecurity consultancy
+- [Nods](https://nods.fyi): Private meeting notes
+
+## Usage
+
+- Cite the page URL. On the blog, credit the author named on each article.

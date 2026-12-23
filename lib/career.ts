@@ -10,6 +10,7 @@ export const career: CareerChapter[] = [
     id: "elastio", year: "2025", period: "Jan 2025 – Present", company: "Elastio", title: "VP of Engineering", chapter: "Security & resilience", current: true,
     description: "Lead teams building ransomware detection, database security, and data protection. Hire and develop engineers and managers, and work on architecture and implementation.",
     highlights: [
+      "Lead engineering for Elastio Pursuit, AI agents that find attackers already inside critical systems, and Elastio On-Demand, which brings that protection to any team on demand.",
       "Developed patent-pending database-security technology for detecting database encryption and corruption.",
       "Bring the team-building and hiring experience developed at Veeva to recruiting and developing engineers and engineering managers at Elastio.",
       "Architect malware-scanning engines and AI-powered anomaly detection across enterprise backup and recovery workflows.",
@@ -18,30 +19,33 @@ export const career: CareerChapter[] = [
     tags: ["Patent-pending database security", "Hiring & team development", "Cloud resilience"], image: "/work-elastio.svg", link: "https://elastio.com"
   },
   {
-    id: "veeva", year: "2024", period: "Mar 2024 – Jan 2025", company: "Veeva Systems", title: "Senior Engineering Manager", chapter: "A team, built from scratch",
-    description: "Built the engineering team from scratch—hiring and developing engineers and managers to deliver contact-center capabilities in Veeva CRM.",
+    id: "veeva", year: "2024", period: "Mar 2024 – Jan 2025", company: "Veeva Systems", title: "Senior Engineering Manager", chapter: "Secure enterprise software",
+    description: "Built the engineering team from scratch to deliver secure contact-center capabilities in Veeva CRM for global enterprises.",
     highlights: [
+      "Built access controls, encryption, and vulnerability fixes into contact-center capabilities in Veeva CRM for global enterprise deployments.",
       "Built the team from the ground up through hiring, onboarding, coaching, and manager development.",
       "Owned the full product delivery lifecycle for contact-center capabilities in Veeva CRM across global enterprise deployments.",
       "Carried this hands-on team-building and hiring experience into engineering leadership at Elastio."
     ],
-    tags: ["Built from scratch", "Hiring & coaching", "Enterprise delivery"], image: "/work-veeva.svg", link: "https://veeva.com"
+    tags: ["Application security", "Built from scratch", "Hiring & coaching"], image: "/work-veeva.svg", link: "https://veeva.com"
   },
   {
-    id: "ibm", year: "2017", period: "Jul 2017 – Mar 2024", company: "IBM Turbonomic", title: "Senior Engineering Manager", chapter: "Cloud orchestration",
-    description: "Grew from software engineer to engineering manager to senior engineering manager, building cloud orchestration, performance monitoring, and enterprise integrations.",
+    id: "ibm", year: "2017", period: "Jul 2017 – Mar 2024", company: "IBM Turbonomic", title: "Senior Engineering Manager", chapter: "Vulnerability automation & cloud",
+    description: "Grew from software engineer to engineering manager to senior engineering manager, working on vulnerability detection, action automation, and cloud orchestration.",
     highlights: [
+      "Worked on automation that detects and fixes CVE vulnerabilities across Turbonomic products.",
       "Led globally distributed teams through multiple engineering managers, connecting technical direction with product delivery.",
       "Applied Granite LLMs to enterprise threat identification and automated code analysis.",
-      "Reduced onboarding time 60% through DevOps automation and built high-throughput enterprise integrations."
+      "Worked on action automation: probes that collect data from cloud, Kubernetes, and monitoring platforms, then run scaling and placement actions through their APIs.",
+      "Worked on a DevOps tool for component tests, the layer between unit and integration tests."
     ],
     note: "Progression: Senior Software Engineer → Engineering Manager (2018) → Senior Engineering Manager (2021).",
-    tags: ["AI & cloud", "Distributed systems", "Growing engineering leaders"], image: "/04.png", link: "https://www.ibm.com/products/turbonomic"
+    tags: ["CVE detection & fixes", "AI threat identification", "Cloud orchestration"], image: "/04.png", link: "https://developer.ibm.com/articles/understanding-turbonomic-probes/", linkLabel: "Read the IBM article I co-authored"
   },
   {
     id: "trend-micro", year: "2016", period: "2016 – 2017", company: "Trend Micro", title: "Senior Software Engineer", chapter: "Cloud security",
     description: "Built cloud-security systems and tools for online database migrations.",
-    highlights: ["Built distributed cloud-security systems for enterprise workloads.", "Developed online database migration tools enabling zero-downtime updates."],
+    highlights: ["Built distributed cloud-security systems for enterprise workloads on AWS.", "Developed online database migration tools that enabled zero-downtime security updates."],
     tags: ["Cloud security", "Database migration"], image: "/03.png", link: "https://trendmicro.com"
   },
   {
