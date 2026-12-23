@@ -49,10 +49,10 @@ export const career: CareerChapter[] = [
     tags: ["Cloud security", "Database migration"], image: "/03.png", link: "https://trendmicro.com"
   },
   {
-    id: "nearest", year: "2012", period: "2012 – 2014", company: "Nearest.com", title: "CTO & Co-Founder", chapter: "Location search",
-    description: "Co-founded a location-search startup and built its infrastructure on AWS and OpenStack.",
+    id: "nearest", year: "2012", period: "2012 – 2014", company: "Nearest.com", title: "CTO", chapter: "Location search",
+    description: "Led engineering at a location-search startup and built its infrastructure on AWS and OpenStack.",
     highlights: ["Architected fault-tolerant, autoscaling infrastructure on AWS and OpenStack.", "Built location-search systems serving millions of queries."],
-    tags: ["Co-founder", "Product architecture", "AWS & OpenStack"], image: "/02.png"
+    tags: ["Engineering leadership", "Product architecture", "AWS & OpenStack"], image: "/02.png"
   },
   {
     id: "carleton", year: "2011", period: "2011 – 2019", company: "Carleton University", title: "PhD, Electrical & Computer Engineering", chapter: "Cloud performance research",
