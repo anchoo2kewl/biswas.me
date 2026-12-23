@@ -49,7 +49,7 @@ describe("Engineering leadership homepage", () => {
   });
   it("keeps the product, financial, lifestyle, and library portfolio", async () => {
     await renderHome();
-    for (const name of ["FlagTGL", "AI Agent Lens", "TaskAI", "Pingrly", "TickrAPI", "Folioworth", "LifeAI", "75 Hard", "Pool", "Learn", "Trading Pod", "Questrade Reserve", "go-ai", "go-wiki", "go-draw", "BuildMe"]) {
+    for (const name of ["FlagTGL", "AI Agent Lens", "TaskAI", "Nods", "Biswise", "Pingrly", "TickrAPI", "Folioworth", "LifeAI", "75 Hard", "Pool", "Learn", "Trading Pod", "Questrade Reserve", "go-ai", "go-wiki", "go-draw", "BuildMe"]) {
       expect(screen.getByRole("heading", { level: 3, name: new RegExp(`^${name}`) })).toBeInTheDocument();
     }
     expect(screen.getByRole("link", { name: "Visit LifeAI" })).toHaveAttribute("href", "https://lifeai.cc");

@@ -12,7 +12,7 @@ const photos = [["/anshuman-biswas-autumn-portrait.jpg", "Anshuman Biswas on an 
 export default function PhotosPage() {
   return <main className="mx-auto max-w-5xl px-6 py-16">
     <Link href="/" className="underline">Back to Anshuman Biswas’s website</Link>
-    <h1 className="mt-8 text-5xl font-bold tracking-tight">Photos of Anshuman Biswas</h1>
+    <h1 className="mt-8 font-serif text-5xl tracking-tight">Photos of Anshuman Biswas</h1>
     <p className="mt-4">My current portrait and earlier profile pictures from this website and my blog.</p>
     <div className="mt-10 grid gap-8 sm:grid-cols-2">
       {photos.map(([src, caption], index) => <figure key={src}>

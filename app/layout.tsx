@@ -4,13 +4,14 @@ import localFont from "next/font/local"
 import "../styles/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 
-const nationalPark = localFont({
+const instrumentSans = localFont({
   src: [
-    { path: "./fonts/NationalPark-Regular.woff2", weight: "400" },
-    { path: "./fonts/NationalPark-Bold.woff2", weight: "700" },
+    { path: "./fonts/InstrumentSans-Regular.woff2", weight: "400" },
+    { path: "./fonts/InstrumentSans-Bold.woff2", weight: "700" },
   ],
   variable: "--font-sans",
 })
+const plexSerif = localFont({ src: "./fonts/IBMPlexSerif-Regular.woff2", weight: "400", variable: "--font-serif" })
 const title = "Anshuman Biswas | VP of Engineering at Elastio & CEO of AI Agent Lens"
 const description = "Anshuman Biswas, VP of Engineering at Elastio and CEO of AI Agent Lens. I fine-tune AI models for cybersecurity and build software to protect data and AI agents."
 
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${nationalPark.variable} font-sans`}>
+      <body className={`${instrumentSans.variable} ${plexSerif.variable} font-sans`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org", "@type": "Person",
           "@id": "https://biswas.me/#person", name: "Anshuman Biswas", url: "https://biswas.me",

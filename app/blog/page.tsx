@@ -34,7 +34,7 @@ export default function BlogPage() {
       <nav className="sticky top-0 z-40 bg-[#1d4a35]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 md:px-6">
           <Link href="/" className="flex items-center gap-3 text-white">
-            <div className="flex h-9 w-9 items-center justify-center rounded bg-[#ffc53a] font-bold text-[#18211c]">
+            <div className="flex h-9 w-9 items-center justify-center rounded bg-[#e6b94f] font-bold text-[#18211c]">
               AB
             </div>
             <div>
@@ -43,22 +43,22 @@ export default function BlogPage() {
           </Link>
 
           <div className="hidden items-center gap-7 text-base text-[#dbe6df] md:flex">
-            <Link href="/#description" className="transition hover:text-[#ffc53a]">
+            <Link href="/#description" className="transition hover:text-[#e6b94f]">
               Description
             </Link>
-            <Link href="/#work" className="transition hover:text-[#ffc53a]">
+            <Link href="/#work" className="transition hover:text-[#e6b94f]">
               Work
             </Link>
-            <Link href="/#products" className="transition hover:text-[#ffc53a]">
+            <Link href="/#products" className="transition hover:text-[#e6b94f]">
               Products
             </Link>
-            <Link href="/#libraries" className="transition hover:text-[#ffc53a]">
+            <Link href="/#libraries" className="transition hover:text-[#e6b94f]">
               Libraries
             </Link>
-            <Link href="/blog" className="transition hover:text-[#ffc53a]">
+            <Link href="/blog" className="transition hover:text-[#e6b94f]">
               Writing
             </Link>
-            <Link href="/#contact" className="transition hover:text-[#ffc53a]">
+            <Link href="/#contact" className="transition hover:text-[#e6b94f]">
               Contact
             </Link>
           </div>
@@ -68,7 +68,7 @@ export default function BlogPage() {
       {/* Header */}
       <section className="mx-auto max-w-6xl px-4 py-8 md:px-6">
         <div className="space-y-4 pt-8">
-          <h1 className="text-5xl font-bold tracking-tight md:text-6xl">
+          <h1 className="font-serif text-5xl tracking-tight md:text-6xl">
             Writing & Insights
           </h1>
           <p className="max-w-2xl text-xl text-[#47524b]">
@@ -79,7 +79,7 @@ export default function BlogPage() {
               href={config.BLOG_VIEW_ALL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded bg-[#ffc53a] px-5 py-3 text-base font-bold text-[#18211c] transition hover:bg-[#ffd876]"
+              className="inline-flex items-center gap-2 rounded bg-[#e6b94f] px-5 py-3 text-base font-bold text-[#18211c] transition hover:bg-[#f0cb74]"
             >
               <ExternalLink className="h-4 w-4" />
               Visit Full Blog Site
@@ -109,7 +109,7 @@ export default function BlogPage() {
             <p className="mb-4 text-red-600">{error}</p>
             <button
               onClick={() => window.location.reload()}
-              className="inline-flex items-center gap-2 rounded bg-[#ffc53a] px-5 py-3 text-base font-bold text-[#18211c] transition hover:bg-[#ffd876]"
+              className="inline-flex items-center gap-2 rounded bg-[#e6b94f] px-5 py-3 text-base font-bold text-[#18211c] transition hover:bg-[#f0cb74]"
             >
               Try Again
             </button>
@@ -148,7 +148,7 @@ export default function BlogPage() {
                     </div>
 
                     <div className="space-y-3">
-                      <h3 className="line-clamp-2 text-2xl font-bold leading-tight decoration-[#ffc53a] decoration-[3px] underline-offset-4 group-hover:underline">
+                      <h3 className="line-clamp-2 font-serif text-2xl leading-tight decoration-[#e6b94f] decoration-[3px] underline-offset-4 group-hover:underline">
                         {post.title}
                       </h3>
                       {post.excerpt && (
@@ -175,7 +175,7 @@ export default function BlogPage() {
             <p className="mb-4 text-gray-600">No blog posts available at the moment.</p>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded bg-[#ffc53a] px-5 py-3 text-base font-bold text-[#18211c] transition hover:bg-[#ffd876]"
+              className="inline-flex items-center gap-2 rounded bg-[#e6b94f] px-5 py-3 text-base font-bold text-[#18211c] transition hover:bg-[#f0cb74]"
             >
               Back to Home
             </Link>

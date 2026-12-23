@@ -42,6 +42,30 @@ const artworkCatalog: Record<string, ArtworkItem> = {
       "stroke": "#fdba74"
     }
   },
+  "Nods": {
+    "id": "nods",
+    "name": "Nods",
+    "label": "Product",
+    "domain": "nods.fyi",
+    "palette": {
+      "base": "#12122b",
+      "accent": "#7c5cf0",
+      "glow": "#2e2370",
+      "stroke": "#c4bafc"
+    }
+  },
+  "Biswise": {
+    "id": "biswise",
+    "name": "Biswise",
+    "label": "Product",
+    "domain": "biswise.ca",
+    "palette": {
+      "base": "#161616",
+      "accent": "#fa501a",
+      "glow": "#3a1a0f",
+      "stroke": "#fdba9a"
+    }
+  },
   "FlagTGL": {
     "id": "flagtgl",
     "name": "FlagTGL",
@@ -586,6 +610,27 @@ export function ProjectArtwork({
               </g>
             ))}
           </>
+        );
+      case "nods":
+        return (
+          <>
+            <rect x="36" y="36" width="568" height="288" rx="28" fill="#0d0d22" fillOpacity="0.64" />
+            {[28, 64, 110, 72, 140, 96, 168, 120, 80, 132, 58, 92, 40].map((height, idx) => (
+              <rect key={idx} x={70 + idx * 19} y={180 - height / 2} width="9" height={height} rx="4.5" fill={idx % 3 === 1 ? stroke : accent} />
+            ))}
+            <rect x="348" y="74" width="222" height="212" rx="18" fill="#f8fafc" fillOpacity="0.95" />
+            {[92, 170, 148, 166, 120].map((width, idx) => (
+              <rect key={idx} x="374" y={104 + idx * 34} width={width} height="9" rx="4.5" fill={idx === 0 ? accent : "#64748b"} fillOpacity="0.85" />
+            ))}
+          </>
+        );
+      case "biswise":
+        return (
+          <g fill="none" stroke={accent} strokeWidth="1.5" strokeOpacity="0.85">
+            {Array.from({ length: 36 }, (_, idx) => (
+              <ellipse key={idx} cx="320" cy="180" rx="132" ry="52" transform={`rotate(${idx * 5} 320 180)`} />
+            ))}
+          </g>
         );
       case "flagtgl":
         return (
