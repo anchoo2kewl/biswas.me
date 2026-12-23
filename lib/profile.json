@@ -8,9 +8,13 @@
   "website": "https://biswas.me",
   "github": "https://github.com/anchoo2kewl",
   "linkedin": "https://www.linkedin.com/in/anshuman-biswas-phd-613b0145/",
-  "about": "Hands-on cybersecurity engineering executive and former CTO/co-founder building enterprise B2B software since 2007. Leads multiple teams and manages engineering managers while staying hands-on in architecture and development.",
+  "about": "Cybersecurity engineering executive who has managed teams since 2018: a ~15-engineer team I built from scratch, ~70 engineers across global teams, and ~40 today. I lead through engineering managers, grow new leaders, and stay hands-on in architecture and code. Former CTO and co-founder, building enterprise software since 2007.",
   "ai": "At IBM, I worked on Granite model development and training.",
   "skills": [
+    {
+      "name": "Leadership & Strategy",
+      "text": "Building teams from scratch, hiring, coaching, growing engineers into managers, leading through managers, strategy, roadmaps, delivery"
+    },
     {
       "name": "AI Security",
       "text": "Fine-tuning models for cybersecurity, AI agent permissions and tool-call controls, threat identification with LLMs"
@@ -22,10 +26,6 @@
     {
       "name": "AI & Engineering",
       "text": "Granite model development, AI-native applications, Go, React, TypeScript, distributed systems"
-    },
-    {
-      "name": "Leadership & Strategy",
-      "text": "Building teams from scratch, hiring, manager development, multi-team leadership, strategy, roadmaps, delivery"
     }
   ],
   "education": [
@@ -53,10 +53,10 @@
       "period": "Jan 2025 - Present",
       "scope": "~40 engineers",
       "bullets": [
-        "Lead ~40 engineers through multiple engineering managers; hire and develop teams building cloud-native ransomware detection and data protection.",
+        "Lead ~40 engineers through multiple engineering managers; hire and develop engineers and managers, and set technical direction for security products.",
         "Lead engineering for Elastio Pursuit, AI agents that find attackers already inside critical systems, and Elastio On-Demand, which brings that protection to any team on demand.",
         "Developed patent-pending database-security technology for detecting database encryption and corruption.",
-        "Architect malware-scanning engines and AI-powered anomaly detection across enterprise backup and recovery workflows.",
+        "Architect malware-scanning engines and AI-powered anomaly detection for backups.",
         "Scale AWS and Azure security infrastructure with 99.99% uptime SLAs."
       ],
       "url": "https://elastio.com"
@@ -85,8 +85,8 @@
       "period": "Mar 2024 - Jan 2025",
       "scope": "~15 engineers",
       "bullets": [
-        "Built access controls, encryption, and vulnerability fixes into contact-center features.",
-        "Built a ~15-engineer organization from scratch; owned the full product lifecycle."
+        "Built a ~15-engineer organization from scratch: hired, onboarded, and coached engineers, and helped engineering managers grow.",
+        "Built access controls, encryption, and vulnerability fixes into contact-center features."
       ],
       "url": "https://www.veeva.com"
     },
@@ -96,13 +96,13 @@
       "period": "Jul 2017 - Mar 2024",
       "scope": "~70 engineers",
       "bullets": [
+        "Led ~70 engineers across global teams through multiple engineering managers.",
         "Worked on automation that detects and fixes CVE vulnerabilities in Turbonomic.",
         "Applied Granite LLMs to enterprise threat identification and automated code analysis.",
-        "Worked on action automation: probes that collect data from cloud, Kubernetes, and monitoring platforms, then run scaling and placement actions through their APIs.",
-        "Worked on a DevOps tool for component tests, the layer between unit and integration tests.",
-        "Led ~70 engineers across global teams through multiple engineering managers."
+        "Worked on action automation: probes that collect cloud data and run scaling actions.",
+        "Worked on a DevOps tool for component tests, the layer between unit and integration tests."
       ],
-      "note": "Senior Software Engineer; Engineering Manager (2018); Senior Engineering Manager (2021). Co-author of an IBM Developer article on Turbonomic probes.",
+      "note": "Senior Software Engineer (2017); Engineering Manager (2018); Senior Engineering Manager (2021). Co-author of an IBM Developer article on Turbonomic probes.",
       "url": "https://www.ibm.com/products/turbonomic"
     },
     {
@@ -120,7 +120,7 @@
       "title": "CTO & Co-Founder",
       "period": "2012 - 2014",
       "bullets": [
-        "Architected autoscaling search infrastructure on AWS and OpenStack for millions of queries."
+        "Led engineering; built autoscaling search on AWS and OpenStack for millions of queries."
       ]
     }
   ],

@@ -36,7 +36,7 @@ describe("Shared one-page resume", () => {
     for (const phrase of ["~40 engineers", "~15-engineer organization", "~70 engineers", "patent-pending database-security technology"]) {
       expect(screen.getByText(phrase)).toBeInTheDocument();
     }
-    expect(screen.getByText(/Senior Software Engineer; Engineering Manager/)).toBeInTheDocument();
+    expect(screen.getByText(/Senior Software Engineer \(2017\); Engineering Manager/)).toBeInTheDocument();
     expect(screen.queryByText(/FlagTGL|LifeAI|TaskAI/)).not.toBeInTheDocument();
   });
   it("links every company except Nearest.com, and the named products", () => {
