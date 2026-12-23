@@ -18,6 +18,7 @@
 .portfolio a:hover { text-underline-offset: 5px; }
 .portfolio :is(a,button,summary,input,textarea):focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 .portfolio :is(.p-nav,.p-hero,.p-contact) :focus-visible { outline-color: var(--sun); }
+.portfolio .p-mobile-nav>div a:focus-visible { outline-color: var(--accent); outline-offset: -3px; }
 .portfolio :is(section,[id]) { scroll-margin-top: 112px; }
 .portfolio button { font: inherit; }
 .p-wrap { width: min(1180px, calc(100% - 80px)); margin-inline: auto; }
@@ -217,7 +218,7 @@
   .t-toolbar { top: 76px; gap: 8px; padding-block: 12px; margin-bottom: 26px; }
   .t-toolbar>p { font-size: 14px; }
   .t-toolbar nav { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0; overflow-x: auto; }
-  .t-toolbar a { padding: 5px 8px; font-size: 14px; }
+  .portfolio .t-toolbar a { padding: 5px 8px; font-size: 14px; outline-offset: -3px; }
   .t-list::before,.t-list::after { left: 9px; }
   .portfolio .t-row { display: block; padding-left: 36px; margin-bottom: 32px; scroll-margin-top: 175px; }
   .t-dot { left: 0; top: 48px; }
