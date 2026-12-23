@@ -30,7 +30,7 @@ export default function BlogPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white text-[#18211c]">
       <nav className="sticky top-0 z-40 bg-[#1d4a35]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 md:px-6">
           <Link href="/" className="flex items-center gap-3 text-white">
