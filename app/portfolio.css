@@ -40,6 +40,14 @@
 .portfolio h1 { font-weight: 700; font-size: clamp(76px,8.6vw,132px); line-height: .9; letter-spacing: -.025em; margin: 0 0 32px; }
 .p-lead { font-size: 24px; line-height: 1.4; color: var(--muted); margin: 0 0 20px; }
 .p-lead strong { color: var(--ink); font-weight: 700; }
+/* The photo runs behind the text column and dissolves into the green; the eased stops avoid a visible edge. */
+.p-hero-grid>div:first-child { position: relative; z-index: 1; }
+.p-hero .p-profile-photo {
+  margin-left: max(-240px, 180px - 29vw);
+  mask: linear-gradient(to right, #0000, #00000008 7%, #00000026 14%, #00000080 28%, #000000d9 42%, #000000f7 49%, #000 56%), linear-gradient(#0000, #00000026 3%, #00000080 6%, #000000d9 9%, #000 12%);
+  mask-composite: intersect;
+}
+.p-hero .p-profile-photo img { object-position: 10% 30%; }
 .p-hero-note { font-size: 19px; color: var(--on-sign); max-width: 32em; margin: 0; }
 .p-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 28px 0; }
 .p-button { display: inline-flex; justify-content: center; align-items: center; min-height: 50px; padding: 12px 22px; border: 2px solid currentColor; border-radius: 4px; font-size: 17px !important; font-weight: 700 !important; background: transparent; cursor: pointer; transition: background .15s, color .15s; }
@@ -177,6 +185,9 @@
   .p-contact-grid { gap: 50px; }
   .p-about { gap: 54px; }
 }
+@media(max-width:1250px) {
+  .p-hero .p-profile-photo img { object-position: 48% 30%; }
+}
 @media(max-width:950px) {
   .p-wrap { width: calc(100% - 48px); }
   .p-desktop-nav { display: none; }
@@ -186,7 +197,8 @@
   .p-mobile-nav a { padding: 9px; }
   .p-hero-grid { grid-template-columns: 1fr; min-height: 0; padding: 48px 0 0; gap: 40px; }
   .p-hero-grid>div:first-child { padding-inline: 24px; }
-  .p-profile-photo { aspect-ratio: 4/3; }
+  .p-hero .p-profile-photo { aspect-ratio: 4/3; margin: -24px 0 0; mask: linear-gradient(#0000, #00000026 2%, #00000080 5%, #000000d9 8%, #000 11%); }
+  .p-hero .p-profile-photo img { object-position: 50% 30%; }
   .portfolio h1 { font-size: clamp(56px,17vw,120px); }
   .p-project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .p-about { gap: 30px; }
