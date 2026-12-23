@@ -56,9 +56,9 @@ const art: Record<string, Art> = {
       <T x={x} y={64} s={13} b f={[t.mute, "#a66f00", OK][c]}>{column}</T>
       {(tasks as string[]).map((task, i) => <g key={task}><R x={x} y={76 + i * 92} w={123} h={82} f="#fff" s={t.line} /><T x={x + 10} y={98 + i * 92} s={12.5} b f={t.ink}>{task}</T><Badge x={x + 10} y={122 + i * 92} w={58} f={[OK, t.accent][(c + i) % 2]}>{["backend", "ai"][(c + i) % 2]}</Badge><circle cx={x + 105} cy={132 + i * 92} r={9} fill={["#e79c6b", "#6ba8a0", "#8d7bd0"][(c + i) % 3]} /></g>)}</g>; })}
   </> },
-  "llm-brain": { url: "localhost/hub", t: dark("#7cc4a0", "#28483a", "#0e1512"), draw: (t) => <>
+  "llm-brain & Brain Hub": { url: "localhost/hub", t: dark("#7cc4a0", "#28483a", "#0e1512"), draw: (t) => <>
     <Side t={t} title="Brain Hub" items={["Sessions", "Queue", "Memory", "Reviews"]} /><T x={156} y={32} s={17} b f={t.ink}>3 agents at work</T>
-    {[["Claude Code", "Fix login redirect", "Working"], ["Codex", "Review pull request 42", "Review"], ["Gemini", "Update API docs", "Done"]].map(([agent, task, state], i) => <g key={agent}>
+    {[["Claude Code", "Fix login redirect", "Working"], ["Codex", "Review pull request 42", "Review"], ["Antigravity", "Update API docs", "Done"]].map(([agent, task, state], i) => <g key={agent}>
       <R x={156} y={48 + i * 56} w={386} h={48} f={t.panel} s={t.line} /><circle cx={174} cy={72 + i * 56} r={5} fill={[OK, WARN, "#5b8def"][i]} /><T x={190} y={68 + i * 56} s={13.5} b f={t.ink}>{agent}</T><T x={190} y={86 + i * 56} s={12.5} f={t.mute}>{task}</T><Badge x={462} y={62 + i * 56} w={68} f={[OK, WARN, "#7ea6f5"][i]}>{state}</Badge></g>)}
     <R x={156} y={218} w={386} h={62} f={t.panel} s={t.line} /><T x={170} y={240} s={12.5} b f={t.accent}>Shared memory</T><T x={170} y={262} s={13} f={t.ink}>Run migrations before the test suite.</T>
   </> },

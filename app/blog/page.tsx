@@ -184,7 +184,7 @@ export default function BlogPage() {
       </section>
 
       {/* Footer */}
-      <footer className="mx-auto mt-16 max-w-6xl border-t border-gray-200 px-4 py-16 md:px-6">
+      <footer className="mx-auto mt-16 max-w-6xl px-4 py-16 md:px-6">
         <div className="text-center">
           <p className="text-sm text-gray-600">
             © {new Date().getFullYear()} Anshuman Biswas. All rights reserved.

@@ -56,8 +56,8 @@
 .p-button:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: #fff; }
 .portfolio .p-primary:hover:not(:disabled) { background: #f0cb74; border-color: #f0cb74; color: var(--ink); }
 .p-button:disabled { opacity: .45; cursor: default; }
-.p-text-link { font-size: 15px; font-weight: 700; color: var(--accent) !important; border-bottom: 1px solid currentColor; padding-block: 3px; }
-.p-text-link:hover { border-color: var(--accent); }
+.p-text-link { font-size: 15px; font-weight: 700; color: var(--accent) !important; padding-block: 3px; }
+.p-text-link:hover { text-decoration: underline; }
 .p-social { display: flex; gap: 24px; flex-wrap: wrap; font-size: 17px; color: var(--on-sign); }
 .p-social a:hover { color: var(--sun); }
 .p-hero h1 span { display: block; }
@@ -71,7 +71,7 @@
 
 .p-profile-photo { margin: 0; align-self: stretch; position: relative; }
 .p-profile-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.p-section { padding-block: clamp(64px,8vw,112px); border-bottom: 1px solid var(--line); }
+.p-section { padding-block: clamp(40px,5vw,72px); }
 .p-section-heading { max-width: 860px; margin-bottom: 44px; }
 .portfolio h2 { font-size: clamp(34px,3.8vw,54px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 16px; text-wrap: balance; }
 .p-section-heading>p { color: var(--muted); font-size: 21px; line-height: 1.45; max-width: 32em; margin: 0; }
@@ -80,7 +80,7 @@
 .p-about>div>p:not(.p-lead) { color: var(--muted); margin-bottom: 18px; font-size: 19px; line-height: 1.6; max-width: 36em; }
 .p-small { font-size: 15px; color: var(--muted); line-height: 1.6; }
 /* Alternating, explorable career chapters. Content remains visible without JS. */
-.t-toolbar { position: sticky; top: 76px; z-index: 5; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: var(--paper); padding: 12px 0; border-block: 1px solid var(--line); margin-bottom: 38px; }
+.t-toolbar { position: sticky; top: 76px; z-index: 5; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: var(--paper); padding: 12px 0; margin-bottom: 38px; }
 .t-toolbar>p { font-size: 15px; color: var(--muted); margin: 0; }
 .t-toolbar>p span { color: var(--accent); margin-right: 7px; }
 .t-toolbar nav { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -116,7 +116,7 @@
 .t-description { font-size: 17px; line-height: 1.55; color: var(--muted); margin: 0 0 16px; }
 .t-tags { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 2px 18px; }
 .t-tags li { font-size: 15px; color: var(--muted); }
-.t-open { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; border: 0; border-top: 1px solid var(--line); padding: 13px 0 0; background: none; text-align: left; font-size: 15px !important; font-weight: 700 !important; color: var(--accent); cursor: pointer; }
+.t-open { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; border: 0; padding: 4px 0 0; background: none; text-align: left; font-size: 15px !important; font-weight: 700 !important; color: var(--accent); cursor: pointer; }
 .t-arrow { width: 33px; height: 33px; display: grid; place-items: center; border-radius: 50%; font-size: 18px; transition: background .2s, transform .2s; }
 .t-open:hover .t-arrow { transform: translate(2px,-2px); }
 .t-end { text-align: center; padding-top: 44px; }
@@ -140,10 +140,9 @@
 .p-project-content>p:not(.p-eyebrow),.p-project>p:not(.p-eyebrow) { font-size: 17px; color: var(--muted); line-height: 1.5; margin: 0 0 16px; flex: 1; }
 .p-tags { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0 0 16px; padding: 0; list-style: none; color: var(--muted); }
 .p-tags li { font-size: 15px; }
-.p-project-links { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 16px; font-weight: 700; color: var(--accent); }
+.p-project-links { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: var(--accent); }
 .p-project-links button { padding: 5px 0; border: 0; background: transparent; color: var(--accent); font-size: 14px; cursor: pointer; }
 .p-project-links a:hover { text-decoration: underline; }
-#writing .p-project { border-top: 1px solid var(--ink); padding-top: 18px; }
 
 /* Dialogs use the browser's focus/keyboard mechanics, not a visual-only overlay. */
 .p-dialog { color: var(--ink); background: #ffffff; border: 0; border-radius: 6px; width: min(760px,calc(100% - 32px)); max-height: min(90dvh,1000px); padding: 0; box-shadow: 0 30px 100px #11291f55; overflow: auto; overscroll-behavior: contain; }
@@ -157,13 +156,13 @@
 .p-dialog-lead { font-size: 17px; line-height: 1.9; margin: 22px 0; color: var(--muted); }
 .p-detail-label { font-size: 14px; color: var(--accent); font-weight: 700; margin: 28px 0 18px; }
 .p-detail-highlights { list-style: none; padding: 0; margin: 0 0 24px; }
-.p-detail-highlights li { position: relative; padding: 0 0 14px 24px; margin-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--muted); line-height: 1.85; }
+.p-detail-highlights li { position: relative; padding: 0 0 0 24px; margin-bottom: 14px; font-size: 15px; color: var(--muted); line-height: 1.85; }
 .p-detail-highlights li::before { content: ''; position: absolute; left: 0; top: .6em; width: 9px; height: 9px; background: var(--sun); }
 .t-detail-role { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; font-size: 15px; font-weight: 700; }
 .t-detail-role span { font-size: 14px; color: var(--muted); font-weight: 400; }
 .t-detail-image { width: 100%; height: 220px; object-fit: contain; background: #f3f5f3; border-radius: 4px; }
 .t-progression { background: #f3f5f3; padding: 14px 18px; font-size: 15px; line-height: 1.9; margin-bottom: 24px; }
-.t-dialog-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 24px; margin-top: 26px; border-top: 1px solid var(--line); }
+.t-dialog-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .p-project-modal-art svg { width: 100%; height: auto; display: block; border-radius: 4px; }
 .p-contact { background: var(--sign); color: #fff; padding-block: clamp(64px,8vw,112px); }
 
