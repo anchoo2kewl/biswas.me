@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 // Drawn app windows with sample data. They follow each product's own colours; they are not real screenshots.
 type Theme = { back: string; bg: string; panel: string; ink: string; mute: string; line: string; accent: string };
@@ -205,13 +205,14 @@ const art: Record<string, Art> = {
 
 export function ProjectArtwork({ name }: { name: string }) {
   const { url, t, draw } = art[name];
+  const clip = useId();
   const isDark = t.ink === "#f0f3f6";
   return (
     <svg viewBox="0 0 640 360" role="img" aria-label={`${name} interface illustration`} fontFamily="var(--font-sans), Arial, sans-serif">
       <rect width="640" height="360" fill={t.back} />
       <svg x="40" y="30" width="560" height="330" viewBox="0 -28 560 330">
-        <defs><clipPath id={`window-${name.replace(/\W/g, "")}`}><rect y={-28} width={560} height={360} rx={8} /></clipPath></defs>
-        <g clipPath={`url(#window-${name.replace(/\W/g, "")})`}>
+        <defs><clipPath id={clip}><rect y={-28} width={560} height={360} rx={8} /></clipPath></defs>
+        <g clipPath={`url(#${clip})`}>
           <rect y={-28} width={560} height={360} fill={t.bg} />
           {url && <><rect y={-28} width={560} height={28} fill={isDark ? "#20262e" : "#e9ebea"} />{["#ec6a5e", "#f4bf4f", "#61c554"].map((color, i) => <circle key={color} cx={16 + i * 16} cy={-14} r={5} fill={color} />)}<T x={280} y={-9} s={12} a="middle" f={t.mute}>{url}</T></>}
           {draw(t)}
