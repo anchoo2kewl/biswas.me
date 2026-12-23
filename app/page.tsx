@@ -14,7 +14,7 @@ import { CareerJourney } from "@/components/career-journey";
 import { ProjectGallery as ProjectSection } from "@/components/project-gallery";
 import "./portfolio.css";
 
-declare global { interface Window { onSubmit: (token: string) => void; grecaptcha?: unknown; } }
+declare global { interface Window { onSubmit: (token: string) => void;} }
 
 const PDFViewer = dynamic(
   () => import("@/components/simple-pdf-viewer").then((mod) => mod.SimplePDFViewer),
@@ -84,8 +84,8 @@ export default function Home() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     // Google invokes window.onSubmit with a token. Never send an unverified fallback.
-    // The browser submits by itself only when the security check has not loaded.
-    if (!window.grecaptcha) setStatus("The security check is still loading. Try again in a moment, or email me directly.");
+    // This handler runs only when the security check has not taken over the button.
+    setStatus("The security check is still loading. Try again in a moment, or email me directly.");
   }
 
   return (

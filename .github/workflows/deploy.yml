@@ -115,7 +115,7 @@ jobs:
               -e MAILPIT_SMTP_PORT=1025 \\
               -e DB_PATH=./messages.db \\
               -e RECAPTCHA_SECRET_KEY='$RECAPTCHA_SECRET_KEY' \\
-              biswas-me-production:latest
+              biswas-me-production:$COMMIT_SHA
 
             echo "✅ Container deployment complete!"
             # Keep the newest three images for a rollback.
