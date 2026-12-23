@@ -99,11 +99,10 @@ export default function Home() {
         </nav>
 
         <section className="p-hero" id="main-content">
-          <div className="p-wrap p-hero-grid">
+          <div className="p-hero-grid">
             <div>
-              <p className="p-eyebrow">Toronto, Canada</p>
               <h1>Anshuman <span>Biswas</span></h1>
-              <p className="p-lead">I’m VP of Engineering at <a href="https://elastio.com">Elastio</a> and CEO of <a href="https://aiagentlens.com">AI Agent Lens</a>.</p>
+              <p className="p-lead">I’m VP of Engineering at <a href="https://elastio.com">Elastio</a> and CEO of <a href="https://aiagentlens.com">AI Agent Lens</a>, based in Toronto.</p>
               <p className="p-hero-note">I lead teams that build ransomware detection and data protection software. I also fine-tune AI models for cybersecurity and work on security for AI agents.</p>
               <div className="p-actions">
                 <Link className="p-button p-primary" href="/resume">View résumé</Link>
@@ -116,12 +115,12 @@ export default function Home() {
         </section>
 
         <section id="description" className="p-section p-wrap p-about" aria-labelledby="about-title">
-          <div className="p-section-heading"><p className="p-eyebrow">About</p><h2 id="about-title">About me</h2></div>
+          <div className="p-section-heading"><h2 id="about-title">About me</h2></div>
           <div><p className="p-lead">I’ve been building software professionally since 2007. I co-founded a location-search startup, worked on cloud orchestration at IBM Turbonomic, and built an engineering team from scratch at Veeva.</p><p>My PhD at Carleton focused on <a href="https://carleton.scholaris.ca/items/be9fc98a-4d7a-431b-9095-7eccccf8eea3" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>machine learning for cloud middleware performance</a>. At IBM, I also worked on Granite model development and training.</p><p>Outside work, I build products I want to use. TaskAI is used by over 100 developers, including developers at Elastio. FlagTGL has paying customers. I also build tools for coding agents and software that turns any topic into an audio course.</p><p>I compose music and build LEGO with my sons.</p></div>
         </section>
 
         <section id="work" className="p-section p-wrap" aria-labelledby="work-title">
-          <div className="p-section-heading"><p className="p-eyebrow">Work</p><h2 id="work-title">Experience</h2><p>The teams, products, and technical problems I’ve worked on.</p>
+          <div className="p-section-heading"><h2 id="work-title">Experience</h2><p>The teams, products, and technical problems I’ve worked on.</p>
             <div className="p-actions">
               <button className="p-button" onClick={() => setShowPDF(true)}>View PDF resume</button>
               <a className="p-text-link" href="/AnshumanBiswas.pdf" download="Anshuman_Biswas_Resume.pdf">Download PDF ↓</a>
@@ -138,12 +137,12 @@ export default function Home() {
         <ProjectSection id="libraries" title="Libraries and tools" description="Code behind these projects: AI integrations, authentication, publishing, and backups." items={portfolio.libraries} />
 
         <section id="writing" className="p-section p-wrap" aria-labelledby="writing-title">
-          <div className="p-section-heading"><p className="p-eyebrow">Writing</p><h2 id="writing-title">Recent writing</h2><p>Systems, AI workflows, cloud engineering, and lessons from building software.</p><Link className="p-text-link" href="/blog">More posts</Link> · <a className="p-text-link" href={config.BLOG_VIEW_ALL_URL}>Blog archive ↗</a></div>
+          <div className="p-section-heading"><h2 id="writing-title">Recent writing</h2><p>Systems, AI workflows, cloud engineering, and lessons from building software.</p><Link className="p-text-link" href="/blog">More posts</Link> · <a className="p-text-link" href={config.BLOG_VIEW_ALL_URL}>Blog archive ↗</a></div>
           {loading ? <p role="status">Loading recent writing...</p> : posts.length ? <div className="p-project-grid">{posts.map((post) => <article className="p-project" key={post.link}><p className="p-eyebrow">{post.date} · {post.read_time}</p><h3><a href={post.link} target="_blank" rel="noopener noreferrer">{post.title} ↗</a></h3>{post.excerpt && <p>{post.excerpt}</p>}</article>)}</div> : <p>No blog posts available at the moment.</p>}
         </section>
 
         <section id="contact" className="p-contact" aria-labelledby="contact-title">
-          <div className="p-wrap p-contact-grid"><div><p className="p-eyebrow">Contact</p><h2 id="contact-title">Get in touch</h2><p>Have a question about my work or one of these projects? Send me a note.</p><a className="p-email" href={`mailto:${profile.email}`}>{profile.email}</a><div className="p-contact-links"><a href={profile.github} target="_blank" rel="noopener noreferrer">github.com/anchoo2kewl</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a></div></div>
+          <div className="p-wrap p-contact-grid"><div><h2 id="contact-title">Get in touch</h2><p>Have a question about my work or one of these projects? Send me a note.</p><a className="p-email" href={`mailto:${profile.email}`}>{profile.email}</a><div className="p-contact-links"><a href={profile.github} target="_blank" rel="noopener noreferrer">github.com/anchoo2kewl</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a></div></div>
             <form ref={formRef} onSubmit={handleSubmit} className="p-form">
               <label htmlFor="name">Name</label><input id="name" name="name" autoComplete="name" required maxLength={200} />
               <label htmlFor="email">Email</label><input id="email" name="email" type="email" autoComplete="email" required maxLength={254} />

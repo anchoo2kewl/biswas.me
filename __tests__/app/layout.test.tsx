@@ -1,10 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
-vi.mock("next/font/google", () => ({
-  Manrope: () => ({ variable: "manrope-mock" }),
-  Fraunces: () => ({ variable: "fraunces-mock" }),
-}));
+vi.mock("next/font/local", () => ({ default: () => ({ variable: "font-mock" }) }));
 vi.mock("@/components/theme-provider", () => ({
   ThemeProvider: ({ children }: { children: React.ReactNode }) => <div data-testid="theme-provider">{children}</div>,
 }));
