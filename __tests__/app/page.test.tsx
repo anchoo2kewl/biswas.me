@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, waitFor, act } from "@testing-library/react";
+import { render, screen, waitFor, act, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
 
@@ -91,6 +91,13 @@ describe("Engineering leadership homepage", () => {
     await act(async () => { await window.onSubmit(""); });
     expect(send).not.toHaveBeenCalled();
     expect(screen.getByText(/complete the security check/)).toBeInTheDocument();
+  });
+  it("explains a submit before the security check has loaded", async () => {
+    const send = vi.fn(); vi.stubGlobal("fetch", send);
+    await renderHome(); await fillContact();
+    fireEvent.submit(screen.getByLabelText("Name").closest("form")!);
+    expect(send).not.toHaveBeenCalled();
+    expect(screen.getByText(/security check is still loading/)).toBeInTheDocument();
   });
   it("preserves the message and offers email after a server error", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
