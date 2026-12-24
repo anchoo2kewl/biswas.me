@@ -1,7 +1,7 @@
 # Multi-stage build for production-ready Next.js + Go application
 
 # Stage 1: Build Frontend (Next.js)
-FROM node:20-alpine AS frontend-builder
+FROM node:24-alpine AS frontend-builder
 
 WORKDIR /app
 
@@ -14,7 +14,7 @@ COPY . .
 RUN yarn build
 
 # Stage 2: Build Backend (Go)
-FROM golang:1.24-alpine AS backend-builder
+FROM golang:1.27-alpine AS backend-builder
 
 # Install necessary packages for CGO and SQLite
 RUN apk add --no-cache gcc musl-dev sqlite-dev
@@ -32,10 +32,11 @@ COPY backend/ ./
 RUN CGO_ENABLED=1 GOOS=linux go build -a -ldflags '-linkmode external -extldflags "-static"' -o main .
 
 # Stage 3: Production runtime
-FROM node:20-alpine
+FROM node:24-alpine
 
-# Install runtime dependencies
-RUN apk --no-cache add ca-certificates sqlite
+# Install runtime dependencies. The app runs with node only, so remove the package managers.
+RUN apk --no-cache upgrade && apk --no-cache add ca-certificates sqlite && \
+    rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn* /usr/local/bin/yarn*
 
 # Create app directory
 WORKDIR /app
