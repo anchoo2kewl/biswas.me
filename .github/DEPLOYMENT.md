@@ -53,26 +53,6 @@ cat ~/.ssh/your_key_name
 ssh ubuntu@biswas.me "cat ~/.ssh/authorized_keys"
 ```
 
-#### SONAR_TOKEN
-
-The authentication token for SonarQube analysis.
-
-**To get your SonarQube token:**
-
-1. Log in to your SonarQube instance at https://sonar.taskai.cc
-2. Go to **My Account** → **Security** → **Generate Tokens**
-3. Create a new token with name: `biswas.me-github-actions`
-4. Copy the generated token
-5. Add it to GitHub Secrets as `SONAR_TOKEN`
-
-#### SONAR_HOST_URL
-
-The URL of your SonarQube server.
-
-**Value:** `https://sonar.taskai.cc`
-
-Add this to GitHub Secrets as `SONAR_HOST_URL`
-
 ### 2. Server Requirements
 
 The production server (`ubuntu@biswas.me`) must have:
@@ -150,7 +130,6 @@ Already configured with:
 ### View Deployment Status
 
 1. **GitHub Actions**: https://github.com/anchoo2kewl/biswas.me/actions
-2. **SonarQube Dashboard**: https://sonar.taskai.cc/dashboard?id=biswas.me
 3. **Server Logs**: `ssh ubuntu@biswas.me "docker logs biswas-me -f"`
 4. **Container Status**: `ssh ubuntu@biswas.me "docker ps | grep biswas-me"`
 
