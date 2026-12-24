@@ -17,6 +17,8 @@ const nextConfig = {
     unoptimized: true,
   },
   output: 'standalone',
+  // Cloudflare keeps a page for 5 minutes (revalidate in app/layout.tsx), then serves the old copy for at most 5 more.
+  expireTime: 600,
   experimental: {
     webpackBuildWorker: true,
     parallelServerBuildTraces: true,
