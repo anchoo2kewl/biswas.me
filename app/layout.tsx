@@ -16,6 +16,8 @@ const plexSerif = localFont({ src: "./fonts/IBMPlexSerif-Regular.woff2", weight:
 const title = "Anshuman Biswas | VP of Engineering at Elastio & CEO of AI Agent Lens"
 const description = "Anshuman Biswas, VP of Engineering at Elastio and CEO of AI Agent Lens. I fine-tune AI models for cybersecurity and build software to protect data and AI agents."
 
+export const revalidate = 300
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://biswas.me"),
   title,
