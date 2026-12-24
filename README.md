@@ -12,7 +12,7 @@ Personal portfolio website of Anshuman Biswas, VP of Engineering at Elastio. Bui
 - PDF resume viewer
 
 **Backend:**
-- Go 1.24+ with SQLite database
+- Go 1.27+ with SQLite database
 - reCAPTCHA verification
 - CORS-enabled REST API
 - Dual email system (notification + auto-reply)
@@ -26,7 +26,7 @@ Personal portfolio website of Anshuman Biswas, VP of Engineering at Elastio. Bui
 ## Prerequisites
 
 - Node.js (v18 or higher)
-- Go (v1.24 or higher)
+- Go (v1.27 or higher)
 - yarn package manager
 - make (for development commands)
 - Homebrew (for mailpit installation)

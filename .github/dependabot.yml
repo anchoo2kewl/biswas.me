@@ -37,7 +37,6 @@ updates:
   - package-ecosystem: gomod
     directories:
       - "/backend"
-      - "/backend/backend"
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
