@@ -129,8 +129,8 @@
 .p-project { min-width: 0; display: flex; flex-direction: column; }
 
 .p-project-art { display: block; position: relative; padding: 0; width: 100%; border: 0; border-radius: 4px; background: #10181f; cursor: pointer; overflow: hidden; }
-.p-project-art svg { display: block; width: 100%; height: auto; transition: transform .45s; }
-.p-project-art:hover svg { transform: scale(1.025); }
+.p-project-art>svg { display: block; width: 100%; height: auto; transition: transform .45s; }
+.p-project-art:hover>svg { transform: scale(1.025); }
 .p-art-action { position: absolute; right: 12px; bottom: 12px; padding: 6px 12px; background: var(--sun); color: var(--ink); border-radius: 4px; font-size: 14px; font-weight: 700; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
 .p-project-art:hover .p-art-action,.p-project-art:focus-visible .p-art-action { opacity: 1; transform: none; }
 .p-project-content { display: flex; flex: 1; flex-direction: column; padding: 20px 0 0; }
