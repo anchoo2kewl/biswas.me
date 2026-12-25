@@ -37,3 +37,6 @@ backend/main
 backend/tmp/main
 backend/main
 **/main
+
+# Rust
+/scripts/resume/target/

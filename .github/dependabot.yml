@@ -66,3 +66,19 @@ updates:
         applies-to: version-updates
         patterns: ["*"]
         update-types: [minor, patch]
+  - package-ecosystem: cargo
+    directories:
+      - "/scripts/resume"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    cooldown:
+      default-days: 5
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      weekly:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
