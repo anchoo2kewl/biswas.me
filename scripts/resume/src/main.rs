@@ -43,7 +43,7 @@ fn link(name: &str, url: &str) -> String {
 
 /// Escaped text in which each phrase of `noteLinks` is a link.
 fn linked(profile: &Value, value: &str) -> String {
-    let links = profile["noteLinks"].as_object().into_iter().flatten();
+    let links = profile["noteLinks"].as_object().expect("lib/profile.json has no noteLinks").iter();
     links.fold(escape(value), |text, (phrase, url)| text.replace(&escape(phrase), &link(phrase, self::text(url))))
 }
 
