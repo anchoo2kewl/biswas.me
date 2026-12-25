@@ -15,7 +15,13 @@ const STRONG: [&str; 5] = [
     "99.99% uptime SLAs",
 ];
 
+/// A text that must be present: a wrong name in `lib/profile.json` stops the program.
+#[track_caller]
 fn text(value: &Value) -> &str {
+    value.as_str().expect("lib/profile.json has no text here")
+}
+
+fn optional(value: &Value) -> &str {
     value.as_str().unwrap_or("")
 }
 
@@ -23,8 +29,9 @@ fn escape(value: &str) -> String {
     value.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;").replace('\'', "&#x27;")
 }
 
+#[track_caller]
 fn each(items: &Value, write: impl Fn(&Value) -> String) -> String {
-    items.as_array().into_iter().flatten().map(write).collect()
+    items.as_array().expect("lib/profile.json has no list here").iter().map(write).collect()
 }
 
 fn link(name: &str, url: &str) -> String {
@@ -52,7 +59,7 @@ fn page(p: &Value) -> String {
     });
     let education = each(&p["education"], |item| {
         let field = |name: &str| escape(text(&item[name]));
-        let note = match text(&item["note"]) {
+        let note = match optional(&item["note"]) {
             "" => String::new(),
             _ => format!(r#"<p class="r-research">{}</p>"#, field("note")),
         };
@@ -61,12 +68,12 @@ fn page(p: &Value) -> String {
     });
     let jobs = each(&p["experience"], |job| {
         let bullets = each(&job["bullets"], |item| format!("<li>{}</li>", emphasized(linked(p, text(item)))));
-        let note = match text(&job["note"]) {
+        let note = match optional(&job["note"]) {
             "" => String::new(),
             note => format!(r#"<p class="r-note">{}</p>"#, linked(p, note)),
         };
         let (title, period) = (escape(text(&job["title"])), escape(text(&job["period"])));
-        let company = link(text(&job["company"]), text(&job["url"]));
+        let company = link(text(&job["company"]), optional(&job["url"]));
         format!(
             r#"<article class="r-job"><div class="r-job-heading"><h3>{title} @ {company}</h3><span class="r-date">{period}</span></div><ul>{bullets}</ul>{note}</article>"#
         )
@@ -103,29 +110,39 @@ fn pages(pdf: &[u8]) -> usize {
 fn main() -> Result<(), Box<dyn Error>> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..").canonicalize()?;
     let profile: Value = serde_json::from_str(&fs::read_to_string(root.join("lib/profile.json"))?)?;
-    let html = root.join("public/resume.html");
-    fs::write(&html, page(&profile))?;
+    let page = page(&profile);
 
     let work = env::temp_dir().join(format!("resume-{}", process::id()));
-    fs::create_dir_all(&work)?;
-    let pdf = work.join("resume.pdf");
+    fs::create_dir(&work)?;
+    let result = print(&page, &work);
+    fs::remove_dir_all(&work)?;
+    let pdf = result?;
+    let count = pages(&pdf);
+    if count != 1 {
+        return Err(format!("The resume has {count} pages. Make it fit on one page.").into());
+    }
+    fs::write(root.join("public/resume.html"), page)?;
+    fs::write(root.join("public/AnshumanBiswas.pdf"), pdf)?;
+    println!("Wrote public/resume.html and public/AnshumanBiswas.pdf (one page).");
+    Ok(())
+}
+
+/// The page as a PDF. Chrome keeps its files in `work`.
+fn print(page: &str, work: &Path) -> Result<Vec<u8>, Box<dyn Error>> {
+    let (html, pdf) = (work.join("resume.html"), work.join("resume.pdf"));
+    fs::write(&html, page)?;
     let chrome = env::var("CHROME").unwrap_or_else(|_| CHROME.into());
-    let printed = Command::new(chrome)
+    let printed = Command::new(&chrome)
         .args(["--headless", "--disable-gpu", "--no-first-run", "--no-pdf-header-footer"])
         .arg(format!("--user-data-dir={}", work.join("chrome").display()))
         .arg(format!("--print-to-pdf={}", pdf.display()))
         .arg(format!("file://{}", html.display()))
-        .output()?;
-    let result = fs::read(&pdf);
-    fs::remove_dir_all(&work)?;
-    let result = result.map_err(|_| format!("Chrome wrote no PDF: {}", String::from_utf8_lossy(&printed.stderr)))?;
-    let count = pages(&result);
-    if count != 1 {
-        return Err(format!("The resume has {count} pages. Make it fit on one page.").into());
+        .output()
+        .map_err(|error| format!("Cannot start {chrome} (CHROME sets another path): {error}"))?;
+    if !printed.status.success() {
+        return Err(format!("Chrome failed: {}", String::from_utf8_lossy(&printed.stderr)).into());
     }
-    fs::write(root.join("public/AnshumanBiswas.pdf"), result)?;
-    println!("Wrote public/resume.html and public/AnshumanBiswas.pdf (one page).");
-    Ok(())
+    Ok(fs::read(pdf)?)
 }
 
 #[cfg(test)]
@@ -133,15 +150,29 @@ mod tests {
     use super::*;
     use serde_json::json;
 
+    fn profile() -> Value {
+        serde_json::from_str(include_str!("../../../lib/profile.json")).unwrap()
+    }
+
     #[test]
     fn text_is_escaped_and_phrases_are_links() {
-        let profile = json!({"noteLinks": {"R&D": "https://example.com/?a=1&b=2"}, "experience": [
-            {"title": "<Lead>", "company": "Sample", "period": "2020", "bullets": ["R&D for ~40 engineers"]}]});
+        let mut profile = profile();
+        profile["noteLinks"] = json!({"R&D": "https://example.com/?a=1&b=2"});
+        profile["experience"] =
+            json!([{"title": "<Lead>", "company": "Sample", "period": "2020", "bullets": ["R&D for ~40 engineers"]}]);
         let html = page(&profile);
         assert!(html.contains("&lt;Lead&gt; @ Sample</h3>"));
         assert!(html.contains(
             r#"<li><a href="https://example.com/?a=1&amp;b=2">R&amp;D</a> for <strong>~40 engineers</strong></li>"#
         ));
+    }
+
+    #[test]
+    #[should_panic(expected = "no list here")]
+    fn a_missing_section_is_an_error() {
+        let mut profile = profile();
+        profile.as_object_mut().unwrap().remove("experience");
+        page(&profile);
     }
 
     #[test]
