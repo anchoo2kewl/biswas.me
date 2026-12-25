@@ -40,7 +40,7 @@ export const career: CareerChapter[] = [
       "Worked on a DevOps tool for component tests, the layer between unit and integration tests."
     ],
     note: "Progression: Senior Software Engineer → Engineering Manager (2018) → Senior Engineering Manager (2021).",
-    tags: ["CVE detection & fixes", "AI threat identification", "Cloud orchestration"], image: "/04.png", link: "https://developer.ibm.com/articles/understanding-turbonomic-probes/", linkLabel: "Read the IBM article I co-authored"
+    tags: ["CVE detection & fixes", "Threat detection", "Cloud orchestration"], image: "/04.png", link: "https://developer.ibm.com/articles/understanding-turbonomic-probes/", linkLabel: "Read the IBM article I co-authored"
   },
   {
     id: "trend-micro", year: "2016", period: "2016 – 2017", company: "Trend Micro", title: "Senior Software Engineer", chapter: "Cloud security",
