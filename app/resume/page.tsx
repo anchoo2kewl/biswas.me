@@ -14,6 +14,6 @@ export default function Resume() {
   const html = readFileSync(join(process.cwd(), "public", "resume.html"), "utf8");
   const css = html.match(/<style>([\s\S]*?)<\/style>/)?.[1];
   const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/)?.[1];
-  if (!css || !body) throw new Error("Invalid generated resume. Run node scripts/generate-resume.js.");
+  if (!css || !body) throw new Error("Invalid generated resume. Run make resume.");
   return <div dangerouslySetInnerHTML={{ __html: `<style>${css}</style>${body}` }} />;
 }

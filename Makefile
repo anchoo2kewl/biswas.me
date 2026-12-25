@@ -53,7 +53,7 @@ test:
 # Generate the HTML and PDF resume from lib/profile.json
 resume:
 	@echo "Generating resume files from data source..."
-	@node scripts/generate-resume.js
+	@cargo run --quiet --locked --manifest-path scripts/resume/Cargo.toml
 
 # Production server (after build)
 prod: build
