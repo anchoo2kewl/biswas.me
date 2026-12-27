@@ -42,7 +42,7 @@ export default function BlogPage() {
             </div>
           </Link>
 
-          <div className="hidden items-center gap-7 text-base text-[#dbe6df] md:flex">
+          <div className="hidden items-center gap-3 text-sm lg:gap-7 lg:text-base text-[#dbe6df] md:flex">
             <Link href="/#description" className="transition hover:text-[#e6b94f]">
               Description
             </Link>
@@ -51,6 +51,9 @@ export default function BlogPage() {
             </Link>
             <Link href="/#products" className="transition hover:text-[#e6b94f]">
               Products
+            </Link>
+            <Link href="/#tools" className="transition hover:text-[#e6b94f]">
+              Tools
             </Link>
             <Link href="/#libraries" className="transition hover:text-[#e6b94f]">
               Libraries

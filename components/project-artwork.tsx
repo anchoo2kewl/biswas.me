@@ -184,6 +184,30 @@ const art: Record<string, Art> = {
     <T x={22} y={34} s={17} b f={t.ink}>All builds</T><T x={130} y={34} s={13} f={t.accent}>Running 1</T><T x={206} y={34} s={13} f={t.mute}>Failed 1</T><circle cx={438} cy={30} r={4} fill={OK} /><T x={540} y={34} s={12.5} a="end" f={t.mute}>Live updates</T>
     {[["api-service", "main", "1m 42s", "Passed", OK], ["frontend", "feat/search", "0m 38s", "Running", t.accent], ["worker", "main", "4m 11s", "Failed", BAD], ["docs-site", "main", "0m 54s", "Passed", OK], ["analytics", "staging", "2m 07s", "Passed", OK]].map(([name, branch, time, state, color], i) => <g key={name}><R x={22} y={50 + i * 47} w={518} h={39} f={t.panel} s={t.line} /><R x={22} y={50 + i * 47} w={4} h={39} r={2} f={color} /><T x={42} y={74 + i * 47} s={14} b f={t.ink}>{name}</T><T x={190} y={74 + i * 47} s={13} m f={t.mute}>{branch}</T><T x={400} y={74 + i * 47} s={13} a="end" f={t.mute}>{time}</T><Badge x={456} y={59 + i * 47} w={72} f={color}>{state}</Badge></g>)}
   </> },
+  Gate: { url: "Gate", t: dark("#5eead4", "#194559", "#0b1827"), draw: (t) => <>
+    <T x={24} y={36} s={20} b f={t.ink}>Network activity</T>
+    <Badge x={468} y={20} w={68} f={t.accent}>Live</Badge>
+    <R x={24} y={58} w={512} h={100} f={t.panel} />
+    <Line d="M32 137 L76 132 96 116 123 128 160 77 178 103 205 97 223 122 286 126 330 86 360 109 380 104 403 125 456 120 479 81 528 114" c={t.accent} />
+    <Line d="M32 146 L87 140 112 143 160 118 207 139 264 142 291 133 315 137 346 121 395 145 445 138 479 106 528 135" c="#70a5ff" />
+    {["Safari", "Mail", "Music"].map((app, i) => <g key={app} transform={`translate(24 ${192 + i * 40})`}>
+      <circle cy={-5} cx={5} r={4} fill={t.accent} />
+      <T x={22} y={0} b f={t.ink}>{app}</T>
+      <T x={172} y={0} m f={t.mute}>{["example.org", "mail.example.org", "audio.example.org"][i]}</T>
+      <T x={512} y={0} a="end" m f={t.ink}>{["58 KB", "4 KB", "2 MB"][i]}</T>
+    </g>)}
+  </> },
+  Nearglass: { url: "Nearglass", t: dark("#c4b5fd", "#423866", "#201b38"), draw: (t) => <>
+    <T x={24} y={31} s={17} b f={t.ink}>Studio Mac</T>
+    <T x={536} y={31} a="end" f={t.accent}>Direct · HEVC</T>
+    <R x={24} y={50} w={512} h={232} f="#937ddc" />
+    <circle cx={368} cy={136} r={55} fill="#ffe1ae" />
+    <path d="M24 206 L155 105 220 163 270 135 363 210 466 126 536 192 V282 H24Z" fill="#5d50ad" />
+    <path d="M24 224 L142 166 301 241 422 181 536 214 V282 H24Z" fill="#342e73" />
+    <Line d="M302 147 l8 44 10 -14 17 -3 Z" c="#fff" fill="#151532" />
+    <R x={192} y={242} w={176} h={32} r={10} f="#ffffff44" />
+    {["#48beff","#53d5ac","#ffab66","#fd779b","#a690ff","#ebedf9"].map((f,i) => <R key={f} x={200+i*28} y={248} w={20} h={20} f={f} />)}
+  </> },
   Booth: { url: "Booth", t: dark("#ff7a59", "#5b352b", "#17171a"), draw: (t) => <>
     <rect width={112} height={300} fill="#1f1f23" /><T x={14} y={28} s={12} f={t.mute}>Projects</T>{["Launch video", "Demo, take 2", "Tutorial 4"].map((name, i) => <g key={name}>{!i && <R x={6} y={38} w={100} h={26} f="#35353c" />}<T x={14} y={56 + i * 30} s={12.5} f={i ? t.mute : t.ink}>{name}</T></g>)}
     <R x={126} y={14} w={276} h={156} f="#2a3b47" /><R x={164} y={42} w={200} h={100} f="#e8eef1" /><R x={176} y={56} w={80} h={9} r={3} f="#7c97a5" /><R x={176} y={74} w={176} h={5} r={2} f="#c2ced4" /><R x={176} y={86} w={150} h={5} r={2} f="#c2ced4" /><R x={176} y={106} w={54} h={20} r={4} f={t.accent} />
@@ -196,10 +220,16 @@ const art: Record<string, Art> = {
     <R x={300} y={10} w={244} h={262} r={8} f="#f7f7f9" s="#c9ccd2" /><T x={318} y={36} s={13.5} b f={t.ink}>Awake for 1 h 24 min</T><path d="M312 48H532M312 208H532" stroke="#d9dbe0" /><T x={318} y={72} s={14} f={t.ink}>Keep awake indefinitely</T><R x={306} y={82} w={232} h={27} r={5} f={t.accent} /><T x={318} y={101} s={14} f="#fff">Keep awake for</T><Line d="M520 90l5 5-5 5" c="#fff" w={2} /><T x={318} y={130} s={14} f={t.ink}>Add 30 minutes</T><T x={318} y={160} s={14} f={t.ink}>Show countdown</T><Line d="M514 154l4 4 8-9" c={t.ink} w={2} /><T x={318} y={190} s={14} f={t.ink}>Open at login</T><T x={318} y={232} s={14} f={t.ink}>Stop</T><T x={318} y={258} s={14} f={t.ink}>Quit Awake</T>
     <R x={150} y={58} w={142} h={150} r={8} f="#f7f7f9" s="#c9ccd2" />{["15 minutes", "1 hour", "2 hours", "8 hours", "Custom…"].map((time, i) => <T key={time} x={166} y={84 + i * 27} s={14} f={t.ink}>{time}</T>)}
   </> },
-  "OpenClaw Manager": { url: "claw.biswas.me", t: dark("#4ade80", "#24513a", "#070a08"), draw: (t) => <>
-    <Side t={t} title="OpenClaw" items={["Console", "Agents", "Schedules", "Security"]} /><T x={156} y={32} s={16} b f={t.ink}>clawdy</T><circle cx={476} cy={27} r={4} fill={t.accent} /><T x={542} y={32} s={12.5} a="end" f={t.mute}>Online</T>
-    <R x={262} y={48} w={280} h={52} r={8} f="#1d6b3c" /><T x={276} y={70} s={13} f="#fff">Check the nginx error log.</T><T x={276} y={89} s={13} f="#fff">Is anything rising?</T><R x={156} y={112} w={330} h={92} r={8} f={t.panel} s={t.line} /><Code x={170} y={134} lines={[["tail -n 500 error.log", t.accent]]} /><T x={170} y={160} s={13} f={t.ink}>One route returns 502 since 14:05.</T><T x={170} y={182} s={13} f={t.mute}>The upstream container restarted twice.</T>
-    <R x={156} y={218} w={386} h={34} f={t.panel} s={t.line} /><T x={170} y={240} s={13} f={t.mute}>Message clawdy</T><T x={528} y={240} s={13} b a="end" f={t.accent}>Send</T><T x={156} y={276} s={12.5} f={t.mute}>Container healthy</T><T x={542} y={276} s={12.5} a="end" f={t.mute}>Workspace 42 MB</T>
+  OpenClaw: { url: "Telegram", t: dark("#68ceff", "#204960", "#112333"), draw: (t) => <>
+    <T x={22} y={34} s={18} b f={t.ink}>OpenClaw</T>
+    <T x={536} y={34} a="end" f={t.mute}>bot</T>
+    <R x={256} y={60} w={280} h={52} r={12} f="#236296" />
+    <T x={272} y={91} s={16} f="#fff">Run the tests for the new menu.</T>
+    <R x={22} y={128} w={340} h={82} r={12} f={t.panel} s={t.line} />
+    <T x={38} y={159} s={16} b f={t.accent}>All 12 tests passed.</T>
+    <T x={38} y={187} s={15} f={t.ink}>Should I check the mobile layout too?</T>
+    <R x={22} y={242} w={514} h={40} r={16} f={t.panel} s={t.line} />
+    <T x={38} y={267} f={t.mute}>Message</T><T x={518} y={267} b a="end" f={t.accent}>Send</T>
   </> },
 };
 
