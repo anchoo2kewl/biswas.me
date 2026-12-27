@@ -50,12 +50,32 @@ describe("Engineering leadership homepage", () => {
   it("keeps the product, financial, lifestyle, and library portfolio", async () => {
     await renderHome();
     for (const name of ["FlagTGL", "AI Agent Lens", "TaskAI", "Nods", "Biswise", "Pingrly", "TickrAPI", "Folioworth", "LifeAI", "75 Hard", "Pool", "Learn", "Trading Pod", "Questrade Reserve", "go-ai", "go-wiki", "go-draw", "BuildMe"]) {
-      expect(screen.getByRole("heading", { level: 3, name: new RegExp(`^${name}`) })).toBeInTheDocument();
+      expect(screen.getByText(name, { selector: "h3 a" })).toBeInTheDocument();
     }
     expect(screen.getByRole("link", { name: "Visit Nods" })).toHaveAttribute("href", "https://nods.fyi");
     expect(screen.getByRole("link", { name: "Visit Biswise" })).toHaveAttribute("href", "https://biswise.ca");
     expect(screen.getByRole("link", { name: "Visit LifeAI" })).toHaveAttribute("href", "https://lifeai.cc");
     expect(screen.getAllByText(/paying customers/).length).toBeGreaterThan(0);
+  });
+  it("lists each tool once with a public destination and a preview", async () => {
+    await renderHome();
+    const tools = screen.getByRole("region", { name: "Tools" });
+    expect(tools.id).toBe("tools");
+    expect(document.querySelectorAll('a[href="#tools"]')).toHaveLength(3);
+    for (const [name, url] of Object.entries({
+      Gate: "https://gate.biswise.ca",
+      Nearglass: "https://nearglass.biswise.ca",
+      Booth: "https://github.com/anchoo2kewl/booth/releases/latest",
+      Awake: "https://github.com/anchoo2kewl/awake",
+      BuildMe: "https://build.biswas.me",
+      me: "https://github.com/anchoo2kewl/me",
+      OpenClaw: "https://github.com/anchoo2kewl/openclaw",
+    })) {
+      const link = screen.getByText("Visit " + name);
+      expect(tools).toContainElement(link);
+      expect(link).toHaveAttribute("href", url);
+      expect(tools).toContainElement(screen.getByLabelText("Preview " + name));
+    }
   });
   it("opens the existing PDF viewer", async () => {
     await renderHome();

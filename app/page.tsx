@@ -22,7 +22,7 @@ const PDFViewer = dynamic(
 );
 
 const navigation = [
-  ["About", "#description"], ["Experience", "#work"], ["Projects", "#projects"],
+  ["About", "#description"], ["Experience", "#work"], ["Projects", "#projects"], ["Tools", "#tools"],
   ["Writing", "#writing"], ["Contact", "#contact"],
 ];
 
@@ -132,12 +132,13 @@ export default function Home() {
         </section>
 
         <nav id="projects" className="p-wrap p-index" aria-label="Project categories">
-          <a href="#products">Products</a><a href="#financial">Finance</a><a href="#lifestyle">Lifestyle</a><a href="#libraries">Libraries</a>
+          <a href="#products">Products</a><a href="#tools">Tools</a><a href="#financial">Finance</a><a href="#lifestyle">Lifestyle</a><a href="#libraries">Libraries</a>
         </nav>
         <ProjectSection id="products" title="Products" description="Tools for managing development work, releasing features, and securing AI agents." items={portfolio.products} />
+        <ProjectSection id="tools" title="Tools" description="Mac apps for network activity, remote access, voice-overs, and sleep control. Developer tools for builds and automation." items={portfolio.tools} />
         <ProjectSection id="financial" title="Finance projects" description="Software I build for tracking investments and managing personal finances." items={portfolio.financial} />
         <ProjectSection id="lifestyle" title="Learning and everyday life" description="Adaptive audio courses, fitness, habits, and software for everyday life." items={portfolio.lifestyle} />
-        <ProjectSection id="libraries" title="Libraries and tools" description="Code behind these projects: AI integrations, authentication, publishing, and backups." items={portfolio.libraries} />
+        <ProjectSection id="libraries" title="Libraries" description="Code behind these projects: AI integrations, authentication, publishing, and backups." items={portfolio.libraries} />
 
         <section id="writing" className="p-section p-wrap" aria-labelledby="writing-title">
           <div className="p-section-heading"><h2 id="writing-title">Recent writing</h2><p>Systems, AI workflows, cloud engineering, and lessons from building software.</p><Link className="p-text-link" href="/blog">More posts</Link> · <a className="p-text-link" href={config.BLOG_VIEW_ALL_URL}>Blog archive ↗</a></div>
