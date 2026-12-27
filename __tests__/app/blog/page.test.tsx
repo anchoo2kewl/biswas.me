@@ -109,6 +109,7 @@ describe("BlogPage", () => {
     expect(screen.getByText("Description").closest("a")).toHaveAttribute("href", "/#description");
     expect(screen.getByText("Work").closest("a")).toHaveAttribute("href", "/#work");
     expect(screen.getByText("Products").closest("a")).toHaveAttribute("href", "/#products");
+    expect(screen.getByText("Tools").closest("a")).toHaveAttribute("href", "/#tools");
     expect(screen.getByText("Libraries").closest("a")).toHaveAttribute("href", "/#libraries");
     expect(screen.getByText("Writing").closest("a")).toHaveAttribute("href", "/blog");
     expect(screen.getByText("Contact").closest("a")).toHaveAttribute("href", "/#contact");
