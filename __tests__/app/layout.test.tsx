@@ -14,6 +14,12 @@ describe("RootLayout", () => {
     expect(screen.getByText("Test Content")).toBeInTheDocument();
     expect(screen.getByTestId("theme-provider")).toBeInTheDocument();
   });
+  it("gives every portrait to search engines with the name", () => {
+    const { container } = render(<RootLayout><div /></RootLayout>);
+    const person = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.innerHTML);
+    expect(person.image).toHaveLength(4);
+    for (const image of person.image) expect(image.name).toBe("Anshuman Biswas");
+  });
   it("exports engineering leadership metadata", () => {
     expect(metadata.title).toBe("Anshuman Biswas | VP of Engineering at Elastio & CEO of AI Agent Lens");
     expect(metadata.description).toContain("VP of Engineering");

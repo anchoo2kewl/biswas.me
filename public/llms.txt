@@ -14,7 +14,13 @@
 - [Home](https://biswas.me/): Career, products and libraries
 - [Resume](https://biswas.me/resume): Full resume
 - [Writing](https://biswas.me/blog): Index of articles
-- [Photos](https://biswas.me/photos): Portraits
+
+## Portraits of Anshuman Biswas
+
+- [Current portrait](https://biswas.me/anshuman-biswas-autumn-portrait.jpg)
+- [Earlier portrait](https://biswas.me/me_new.jpg)
+- [Earlier profile photo](https://biswas.me/profile-cutout.png)
+- [Illustrated portrait](https://biswas.me/me.jpg)
 
 ## Related sites
 
