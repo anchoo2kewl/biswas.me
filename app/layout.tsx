@@ -42,7 +42,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org", "@type": "Person",
           "@id": "https://biswas.me/#person", name: "Anshuman Biswas", url: "https://biswas.me",
-          image: ["https://biswas.me/anshuman-biswas-autumn-portrait.jpg", "https://biswas.me/me_new.jpg", "https://biswas.me/profile-cutout.png"],
+          // Only the first one is on a page. Search engines and AI agents find the others here.
+          image: [
+            ["anshuman-biswas-autumn-portrait.jpg", "Anshuman Biswas on an autumn woodland path"],
+            ["me_new.jpg", "Anshuman Biswas, earlier portrait"],
+            ["profile-cutout.png", "Anshuman Biswas, earlier profile photo"],
+            ["me.jpg", "Anshuman Biswas, illustrated portrait"],
+          ].map(([file, caption]) => ({ "@type": "ImageObject", contentUrl: `https://biswas.me/${file}`, name: "Anshuman Biswas", caption })),
           description,
           jobTitle: "VP of Engineering",
           worksFor: { "@type": "Organization", name: "Elastio", url: "https://elastio.com" },
